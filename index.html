@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나랑 맞는 서울 동네</title>
+<title>나랑 맞는 서울 동네는?</title>
 <meta name="description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아봐요.">
-<meta property="og:title" content="내가 좋아하는 서울">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://1seoul.vercel.app/">
+<meta property="og:site_name" content="나랑 맞는 서울 동네는?">
+<meta property="og:title" content="나랑 맞는 서울 동네는?">
 <meta property="og:description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아봐요.">
+<meta property="og:image" content="https://1seoul.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="나랑 맞는 서울 동네는? 연희동 언덕 풍경 위에 서 있는 동네 캐릭터 세 명">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://thumb.wikimedia.org">
@@ -66,7 +74,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
   <div class="hero">
     <ul class="slides" id="slides" aria-hidden="true"></ul>
     <div class="segs" id="segs" aria-hidden="true"></div>
-    <div class="topbar"><span>서울 동네 궁합 테스트</span><span><span class="tap">눌러서 넘기기 · </span><span id="snum"></span></span></div>
+    <div class="topbar"><span>나랑 맞는 서울 동네는?</span><span><span class="tap">눌러서 넘기기 · </span><span id="snum"></span></span></div>
     <div class="wrap copy">
       <p class="place" id="place" aria-live="off"></p>
       <h1>내가 좋아하는<br>서울</h1>
@@ -167,27 +175,33 @@ load(YS);go(0);
 
 <style>
 #result{display:none}
-.rhero{position:relative;min-height:max(80svh,600px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#16131a;overflow:hidden;isolation:isolate}
+.stage{background:#0e0c10;padding:14px 12px 16px}
+.card{position:relative;container-type:inline-size;width:min(100%,calc((100svh - 64px)*9/16),460px);aspect-ratio:9/16;margin:0 auto;overflow:hidden;border-radius:18px;color:#fff;isolation:isolate;background:#16131a;box-shadow:0 20px 50px rgba(0,0,0,.4);display:flex;flex-direction:column}
 #rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 9s ease-out forwards}
-.rhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,8,12,.72) 0%,rgba(10,8,12,.1) 34%,rgba(10,8,12,.05) 60%,rgba(10,8,12,.45) 100%)}
-.rtop{padding-top:34px}
-.lab{font-weight:700;opacity:.9;margin:0;font-size:15px}
-#rname{font-size:clamp(52px,13vw,84px);margin:4px 0 2px}
-#rtype{font-size:clamp(18px,3.6vw,22px);font-weight:700;margin:0}
-.rchar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(60%,540px);aspect-ratio:3/4;pointer-events:none}
-.rchar::before{content:"";position:absolute;left:22%;right:22%;bottom:1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
-.rchar img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,8,12,.78) 0%,rgba(10,8,12,.25) 24%,rgba(10,8,12,0) 38%,rgba(10,8,12,.12) 48%,rgba(10,8,12,.78) 64%,rgba(10,8,12,.94) 100%)}
+.ctop{padding:7cqw 7cqw 0}
+.brand{font-size:3.8cqw;font-weight:700;margin:0;opacity:.85}
+#rname{font-size:16.5cqw;margin:1.5cqw 0 1.5cqw;line-height:1.05}
+#rtype{font-size:5cqw;font-weight:700;margin:0}
+.rchar{position:relative;flex:1;min-height:0;margin:3cqw 0 2cqw;pointer-events:none}
+.rchar::before{content:"";position:absolute;left:32%;right:32%;bottom:0;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.rchar img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .rchar img.wait{opacity:0}
 .rchar img.in{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{transform:translateY(30px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-.rme{padding:24px 0 6px}
-.rme .lab{font-size:13px;color:var(--soft);opacity:1}
-#cname{display:block;font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.03em;margin:4px 0 12px;text-wrap:balance}
-.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
-.ctags li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.rcred{position:absolute;right:12px;top:10px;font-size:11px;opacity:.6;margin:0;max-width:60%;text-align:right}
+.cbot{padding:0 7cqw 6.5cqw}
+.clab{font-size:3.3cqw;font-weight:600;opacity:.7;margin:0}
+#cname{display:block;font-size:5.8cqw;font-weight:800;line-height:1.3;letter-spacing:-.03em;margin:1cqw 0 3cqw;text-wrap:balance}
+.ctags{display:flex;flex-wrap:wrap;gap:1.6cqw;margin:0;padding:0;list-style:none}
+.ctags li{font-size:3.2cqw;font-weight:600;padding:1.2cqw 2.8cqw;border-radius:99px;background:rgba(255,255,255,.15)}
+.cmore{font-size:3.4cqw;margin:3.6cqw 0 0;opacity:.85}
+.cmore b{font-weight:800}
+.cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;margin-top:3cqw;font-size:2.7cqw;opacity:.55}
+.cfoot p{margin:0}
+.rcred{text-align:right;max-width:60%}
 .rcred a{color:inherit}
-.body{padding:0 0 8px}
+.hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin:12px 0 0}
+.body{padding:26px 0 8px}
 .body p{margin:0 0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
@@ -205,22 +219,26 @@ h3{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
 #copied{color:var(--soft);font-size:14px;min-height:1.6em;margin:0 0 40px}
 </style>
 <section id="result">
-  <div class="rhero">
-    <img id="rbg" alt="">
-    <div class="wrap rtop">
-      <p class="lab">당신과 가장 잘 맞는 동네</p>
-      <h2 id="rname"></h2>
-      <p id="rtype"></p>
+  <div class="stage">
+    <div class="card" id="card">
+      <img id="rbg" alt="">
+      <div class="ctop">
+        <p class="brand">나랑 맞는 서울 동네는?</p>
+        <h2 id="rname"></h2>
+        <p id="rtype"></p>
+      </div>
+      <div class="rchar"><img id="rchar" alt=""></div>
+      <div class="cbot">
+        <p class="clab">이 동네에 살 것 같은 너</p>
+        <b id="cname"></b>
+        <ul class="ctags" id="ctags"></ul>
+        <p class="cmore">결이 비슷한 동네 <b id="cgems"></b></p>
+        <div class="cfoot"><p>1seoul.vercel.app</p><p class="rcred" id="rcred"></p></div>
+      </div>
     </div>
-    <div class="rchar"><img id="rchar" alt=""></div>
-    <p class="rcred" id="rcred"></p>
+    <p class="hint">카드를 캡처해서 스토리에 올려 보세요</p>
   </div>
   <div class="wrap body">
-    <div class="rme">
-      <p class="lab">이 동네에 살 것 같은 너</p>
-      <b id="cname"></b>
-      <ul class="ctags" id="ctags"></ul>
-    </div>
     <p id="rdesc"></p>
     <ul class="tags" id="rtags"></ul>
     <div class="who"><b>이런 사람에게 딱</b><span id="rwho"></span></div>
@@ -322,6 +340,7 @@ const finish=()=>{
  rc.onload=reveal;rc.onerror=()=>rc.classList.remove('wait');rc._t=setTimeout(()=>rc.classList.remove('wait'),2500);
  rc.src='/characters/'+k+'.png';if(rc.complete&&rc.naturalWidth)reveal();
  $('gsub').textContent=top.n+'이 좋다면 여기도 잘 맞을 거예요.';
+ $('cgems').textContent=G[k].map(g=>g[0]).join(' · ');
  $('gems').innerHTML=G[k].map((g,n)=>'<div class="gem"><small>'+(n+2)+'위</small><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join('');
  $('copied').textContent='';
  location.hash='result';
@@ -333,7 +352,7 @@ $('back').addEventListener('click',()=>{if(i>0){i--;ans.length=i;draw()}});
 $('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show('intro')});
 $('share').addEventListener('click',async()=>{
  const url=location.href.split('#')[0];
- const txt='나랑 맞는 서울 동네는 '+$('rname').textContent+'! 거기 살 것 같은 나는 "'+$('cname').textContent+'" 너도 해봐 → '+url;
+ const txt='[나랑 맞는 서울 동네는?] 나는 '+$('rname').textContent+'! 거기 살 것 같은 나는 "'+$('cname').textContent+'" 너도 해봐 → '+url;
  try{await navigator.clipboard.writeText(txt);$('copied').textContent='복사됐어요. 카톡이나 인스타에 붙여넣어 보세요.'}
  catch(e){$('copied').textContent=txt}
 });
