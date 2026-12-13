@@ -175,8 +175,8 @@ load(YS);go(0);
 
 <style>
 #result{display:none}
-.stage{background:#0e0c10;padding:14px 12px 16px}
-.card{position:relative;container-type:inline-size;width:min(100%,calc((100svh - 64px)*9/16),460px);aspect-ratio:9/16;margin:0 auto;overflow:hidden;border-radius:18px;color:#fff;isolation:isolate;background:#16131a;box-shadow:0 20px 50px rgba(0,0,0,.4);display:flex;flex-direction:column}
+.stage{background:#0e0c10;padding:28px 0 18px}
+.card{position:relative;container-type:inline-size;width:min(84%,calc((100svh - 110px)*9/16),420px);aspect-ratio:9/16;margin:0 auto;overflow:hidden;border-radius:18px;color:#fff;isolation:isolate;background:#16131a;box-shadow:0 20px 50px rgba(0,0,0,.4);display:flex;flex-direction:column}
 #rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 9s ease-out forwards}
 .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,8,12,.78) 0%,rgba(10,8,12,.25) 24%,rgba(10,8,12,0) 38%,rgba(10,8,12,.12) 48%,rgba(10,8,12,.78) 64%,rgba(10,8,12,.94) 100%)}
 .ctop{padding:7cqw 7cqw 0}
@@ -270,13 +270,13 @@ const D={
  hn:{n:'한남동',t:'감도 높은 어른파',d:'갤러리와 편집숍, 다이닝이 모인 서울에서 가장 세련된 동네 중 하나예요. 미술관 산책과 좋은 식당이 일상인 곳이에요.',k:['갤러리','편집숍','다이닝','미술관'],w:'좋은 것을 알아보는 눈이 있고 거기에 투자하는 사람'}
 };
 const Q=[
- ['주말 아침, 눈 뜨면 제일 먼저?',[['동네 카페에서 느긋하게 브런치',['yh','sc']],['한강이나 공원으로 산책·러닝',['mw','js','gr']],['오후까지 푹 잔다, 밤이 본게임',['hb','hj','ml']],['팝업스토어 오픈런',['ss','hn']]]],
- ['살 동네에서 제일 중요한 건?',[['조용함',['sb','yh','sc']],['교통',['hj','md']],['분위기와 감성',['ml','ss','hb','hj']],['생활 편의 (마트, 병원, 학원)',['md','js','gr']]]],
+ ['주말 아침, 눈 뜨면 제일 먼저?',[['동네 카페에서 느긋하게 브런치',['yh','sc','sb']],['한강이나 공원으로 산책·러닝',['mw','js','gr']],['오후까지 푹 잔다, 밤이 본게임',['hb','hj','ml']],['팝업스토어 오픈런',['ss','hn']]]],
+ ['살 동네에서 제일 중요한 건?',[['조용함',['sb','yh','sc']],['교통',['hj','md']],['분위기와 감성',['ml','ss','hb','hj']],['생활 편의 (마트, 병원, 학원)',['js','gr']]]],
  ['마음이 가는 골목 풍경은?',[['한옥 지붕과 돌담',['sc','sb']],['철공소 사이 숨은 가게',['ml','ss']],['낮은 주택과 작은 가게들',['yh','mw','gr']],['언덕에서 내려다보는 야경',['hb','hn']]]],
  ['친구와 저녁 약속, 어디로?',[['시장 골목 노포',['mw','ml']],['와인바나 다이닝',['hn','yh','sc']],['쇼핑몰 식당가',['js','md']],['라이브 음악 나오는 펍',['hj','hb']]]],
- ['집 앞에 딱 하나 생긴다면?',[['넓은 공원과 호수',['js','md']],['독립서점',['yh','sc','mw']],['갤러리나 편집숍',['hn','ss','sb']],['나무 많은 숲길',['gr','sb']]]],
- ['사람 많은 곳에 가면 나는?',[['에너지를 받는다',['ss','hj','hb']],['가끔은 괜찮다',['mw','ml','js']],['금방 지친다',['sb','gr','yh']]]],
- ['집 고를 때 타협할 수 있는 건?',[['좀 낡아도 감성 있으면 OK',['ml','hb','sc']],['비싸도 동네 분위기가 중요',['hn','sb']],['신축·대단지가 최고',['js','md']],['무조건 가성비',['gr','mw']]]],
+ ['집 앞에 딱 하나 생긴다면?',[['넓은 공원과 호수',['js','md']],['독립서점',['yh','sc','mw']],['갤러리나 편집숍',['hn','ss']],['나무 많은 숲길',['gr','sb']]]],
+ ['사람 많은 곳에 가면 나는?',[['에너지를 받는다',['ss','hj']],['가끔은 괜찮다',['md']],['금방 지친다',['sb','yh']]]],
+ ['집 고를 때 타협할 수 있는 건?',[['좀 낡아도 감성 있으면 OK',['ml','hb','sc','hj']],['비싸도 동네 분위기가 중요',['hn','sb']],['신축·대단지가 최고',['js','md']],['무조건 가성비',['gr','mw']]]],
  ['이웃이 이런 사람들이면 좋겠다',[['작업하는 예술가들',['ml','yh','sb']],['아이 키우는 가족들',['md','js']],['비슷한 또래 1인 가구',['mw','hj','gr','ss']],['다양한 나라에서 온 사람들',['hb','hn']]]],
  ['퇴근길, 기분 전환은?',[['한강 바람 쐬기',['mw','hj']],['단골 바에서 한 잔',['ml','hb','sc']],['쇼핑 구경',['ss','js','hn']],['곧장 집, 조용히 쉬기',['md','sb','gr']]]],
  ['나를 한 단어로 표현하면?',[['취향',['yh','hn','sc']],['트렌드',['ss','hj']],['실속',['gr','md','js']],['낭만',['hb','ml','mw']]]]
@@ -312,7 +312,7 @@ const RP={
 const RL={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','KOGL Type 1':'https://www.kogl.or.kr/info/licenseType1.do','Public domain':'https://creativecommons.org/publicdomain/mark/1.0/'};
 const CN={yh:'빵 냄새 따라 골목을 걷는 산책러',mw:'대파 꽂힌 장바구니 들고 한강 가는 주민',ss:'팝업 오픈런에 성공한 얼리어답터',ml:'철공소 골목에서 뭔가 만드는 낭만러',sc:'책 한 권 들고 인왕산 아래를 걷는 사람',hb:'카메라 들고 언덕 오르는 야경 사냥꾼',sb:'화분 돌보며 조용히 사는 은둔 고수',js:'석촌호수 한 바퀴가 일과인 생활 만렙',md:'서류가방에 10년 계획을 넣고 다니는 설계자',gr:'숲길로 출퇴근하는 가성비 고수',hj:'기타 메고 약속 세 개를 뛰는 허브 인싸',hn:'와인 한 잔 들고 갤러리 도는 어른'};
 const TG=a=>[['주말엔 브런치','아침엔 러닝','밤이 본게임','오픈런 전문'][a[0]],['북적임 충전형','적당히 사교형','조용히 충전형'][a[5]],['퇴근길 한강 바람','단골 바 한 잔','퇴근길 쇼핑 구경','퇴근하면 곧장 집'][a[8]],'한 단어로 '+['취향','트렌드','실속','낭만'][a[9]]];
-const max={};Q.forEach(q=>q[1].forEach(o=>o[1].forEach(k=>max[k]=(max[k]||0)+1)));
+const max={};Object.keys(D).forEach(k=>max[k]=Q.filter(q=>q[1].some(o=>o[1].includes(k))).length);
 const $=id=>document.getElementById(id);
 let i=0,ans=[];
 const show=s=>{['intro','quiz','result'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0);const sl=window.__seoulSlides;if(sl){s==='intro'?sl.go(sl.cur()+1):sl.stop()}};
@@ -321,13 +321,15 @@ const draw=()=>{
  $('prog').style.width=(i/Q.length*100)+'%';
  $('count').textContent=(i+1)+' / '+Q.length;
  $('q').textContent=t;
- $('opts').innerHTML=os.map((o,j)=>'<button data-j="'+j+'">'+o[0]+'</button>').join('');
+ $('opts').innerHTML=os.map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>'<button data-j="'+j+'">'+o[0]+'</button>').join('');
  $('back').style.visibility=i?'visible':'hidden';
 };
 const finish=()=>{
  const sc={};Object.keys(D).forEach(k=>sc[k]=0);
  ans.forEach((j,n)=>Q[n][1][j][1].forEach(k=>sc[k]++));
- const r=Object.keys(D).map(k=>({k,p:sc[k]/max[k],s:sc[k]})).sort((a,b)=>b.p-a.p||b.s-a.s);
+ // 동점일 때 뽑힐 확률: 12개 동네가 고르게(각 약 8.3%) 나오도록 계산한 값
+ const TW={yh:.744,mw:.629,ss:.364,ml:.835,sc:1,hb:.779,sb:.36,js:.461,md:.233,gr:.638,hj:.097,hn:.396};
+ const r=Object.keys(D).map(k=>({k,p:sc[k]/max[k],z:-Math.log(Math.random())/TW[k]})).sort((a,b)=>b.p-a.p||a.z-b.z);
  const k=r[0].k,top=D[k],P=RP[k];
  $('rname').textContent=top.n;$('rtype').textContent=top.t;$('rdesc').textContent=top.d;$('rwho').textContent=top.w;
  $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
