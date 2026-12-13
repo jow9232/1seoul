@@ -191,7 +191,8 @@ load(YS);go(0);
 @keyframes pop{from{transform:translateY(30px) scale(.92);opacity:0}to{transform:none;opacity:1}}
 .cbot{padding:0 7cqw 6.5cqw}
 .clab{font-size:3.3cqw;font-weight:600;opacity:.7;margin:0}
-#cname{display:block;font-size:5.8cqw;font-weight:800;line-height:1.3;letter-spacing:-.03em;margin:1cqw 0 3cqw;text-wrap:balance}
+#cname{display:block;font-size:7.6cqw;font-weight:800;line-height:1.22;letter-spacing:-.04em;margin:1cqw 0 1.4cqw;text-wrap:balance}
+.cline{font-size:3.6cqw;margin:0 0 3cqw;opacity:.8}
 .ctags{display:flex;flex-wrap:wrap;gap:1.6cqw;margin:0;padding:0;list-style:none}
 .ctags li{font-size:3.2cqw;font-weight:600;padding:1.2cqw 2.8cqw;border-radius:99px;background:rgba(255,255,255,.15)}
 .cmore{font-size:3.4cqw;margin:3.6cqw 0 0;opacity:.85}
@@ -201,7 +202,7 @@ load(YS);go(0);
 .rcred{text-align:right;max-width:60%}
 .rcred a{color:inherit}
 .hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin:12px 0 0}
-.body{padding:26px 0 8px}
+.body{width:min(84%,560px);padding:30px 0 8px}
 .body p{margin:0 0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
@@ -231,6 +232,7 @@ h3{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
       <div class="cbot">
         <p class="clab">이 동네에 살 것 같은 너</p>
         <b id="cname"></b>
+        <p class="cline" id="cline"></p>
         <ul class="ctags" id="ctags"></ul>
         <p class="cmore">결이 비슷한 동네 <b id="cgems"></b></p>
         <div class="cfoot"><p>1seoul.vercel.app</p><p class="rcred" id="rcred"></p></div>
@@ -310,7 +312,8 @@ const RP={
  hn:['2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg','Korea.net / KOCIS','CC BY-SA 2.0','Hannam-dong,_where_art_and_culture_meet.jpg','50% 50%']
 };
 const RL={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','KOGL Type 1':'https://www.kogl.or.kr/info/licenseType1.do','Public domain':'https://creativecommons.org/publicdomain/mark/1.0/'};
-const CN={yh:'빵 냄새 따라 골목을 걷는 산책러',mw:'대파 꽂힌 장바구니 들고 한강 가는 주민',ss:'팝업 오픈런에 성공한 얼리어답터',ml:'철공소 골목에서 뭔가 만드는 낭만러',sc:'책 한 권 들고 인왕산 아래를 걷는 사람',hb:'카메라 들고 언덕 오르는 야경 사냥꾼',sb:'화분 돌보며 조용히 사는 은둔 고수',js:'석촌호수 한 바퀴가 일과인 생활 만렙',md:'서류가방에 10년 계획을 넣고 다니는 설계자',gr:'숲길로 출퇴근하는 가성비 고수',hj:'기타 메고 약속 세 개를 뛰는 허브 인싸',hn:'와인 한 잔 들고 갤러리 도는 어른'};
+const CN={yh:'골목 감성 과몰입러',mw:'한강 없으면 못 사는 인간',ss:'줄 서는 게 취미인 사람',ml:'녹슨 철문에 설레는 낭만 중독자',sc:'주말마다 잠수 타는 문학병 환자',hb:'야경 하나에 언덕 오르는 고생 중독자',sb:'연락 안 되는 은둔형 고수',js:'석촌호수 지박령',md:'인생을 엑셀로 사는 계획 중독자',gr:'통장 잔고 지키는 짠테크 장인',hj:'약속 없으면 불안한 핵인싸',hn:'취향에 돈 쓰는 허세 어른'};
+const CL={yh:'빵 냄새 따라 골목을 걷는 산책러',mw:'대파 꽂힌 장바구니 들고 한강 가는 주민',ss:'팝업 오픈런에 성공한 얼리어답터',ml:'철공소 골목에서 뭔가 만드는 사람',sc:'책 한 권 들고 인왕산 아래를 걷는 사람',hb:'카메라 들고 언덕 오르는 야경 사냥꾼',sb:'화분 돌보며 조용히 사는 사람',js:'석촌호수 한 바퀴가 일과인 생활 만렙',md:'서류가방에 10년 계획을 넣고 다니는 설계자',gr:'숲길로 출퇴근하는 가성비 고수',hj:'기타 메고 약속 세 개를 뛰는 허브 인싸',hn:'와인 한 잔 들고 갤러리 도는 어른'};
 const TG=a=>[['주말엔 브런치','아침엔 러닝','밤이 본게임','오픈런 전문'][a[0]],['북적임 충전형','적당히 사교형','조용히 충전형'][a[5]],['퇴근길 한강 바람','단골 바 한 잔','퇴근길 쇼핑 구경','퇴근하면 곧장 집'][a[8]],'한 단어로 '+['취향','트렌드','실속','낭만'][a[9]]];
 const max={};Object.keys(D).forEach(k=>max[k]=Q.filter(q=>q[1].some(o=>o[1].includes(k))).length);
 const $=id=>document.getElementById(id);
@@ -335,7 +338,7 @@ const finish=()=>{
  $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
  const bg=$('rbg');bg.style.objectPosition=P[4];bg.src=P[0][0]==='/'?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
  $('rcred').innerHTML=P[1]?'사진: <a href="https://commons.wikimedia.org/wiki/File:'+P[3]+'" target="_blank" rel="noopener">'+P[1]+'</a>, <a href="'+RL[P[2]]+'" target="_blank" rel="noopener">'+P[2]+'</a>':'사진: 직접 찍은 사진';
- $('cname').textContent=CN[k];
+ $('cname').textContent=CN[k];$('cline').textContent=CL[k];
  $('ctags').innerHTML=TG(ans).map(x=>'<li>'+x+'</li>').join('');
  const rc=$('rchar');clearTimeout(rc._t);rc.classList.remove('in');rc.classList.add('wait');rc.alt=top.n+'에 살 것 같은 캐릭터: '+CN[k];
  const reveal=()=>{clearTimeout(rc._t);rc.classList.remove('wait');void rc.offsetWidth;rc.classList.add('in')};
