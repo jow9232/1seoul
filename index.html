@@ -201,7 +201,12 @@ load(YS);go(0);
 .cfoot p{margin:0}
 .rcred{text-align:right;max-width:60%}
 .rcred a{color:inherit}
-.hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin:12px 0 0}
+.hint{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin:10px 0 0;min-height:1.4em}
+.sacts{display:flex;gap:10px;justify-content:center;width:min(84%,420px);margin:16px auto 0}
+.sacts .btn{flex:1;min-height:52px;padding:0 16px;font-size:16px}
+#simg{background:#fff;color:#111}
+#ssave{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.sacts .btn:disabled{opacity:.6}
 .body{width:min(84%,560px);padding:30px 0 8px}
 .body p{margin:0 0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
@@ -238,7 +243,11 @@ h3{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
         <div class="cfoot"><p>1seoul.vercel.app</p><p class="rcred" id="rcred"></p></div>
       </div>
     </div>
-    <p class="hint">카드를 캡처해서 스토리에 올려 보세요</p>
+    <div class="sacts">
+      <button class="btn" id="simg">공유하기</button>
+      <button class="btn" id="ssave">이미지 저장</button>
+    </div>
+    <p class="hint" id="shint" aria-live="polite">인스타 스토리·카톡·X로 바로 보낼 수 있어요</p>
   </div>
   <div class="wrap body">
     <p id="rdesc"></p>
@@ -336,7 +345,7 @@ const finish=()=>{
  const k=r[0].k,top=D[k],P=RP[k];
  $('rname').textContent=top.n;$('rtype').textContent=top.t;$('rdesc').textContent=top.d;$('rwho').textContent=top.w;
  $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
- const bg=$('rbg');bg.style.objectPosition=P[4];bg.src=P[0][0]==='/'?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
+ const bg=$('rbg');bg.crossOrigin='anonymous';bg.style.objectPosition=P[4];bg.src=P[0][0]==='/'?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
  $('rcred').innerHTML=P[1]?'사진: <a href="https://commons.wikimedia.org/wiki/File:'+P[3]+'" target="_blank" rel="noopener">'+P[1]+'</a>, <a href="'+RL[P[2]]+'" target="_blank" rel="noopener">'+P[2]+'</a>':'사진: 직접 찍은 사진';
  $('cname').textContent=CN[k];$('cline').textContent=CL[k];
  $('ctags').innerHTML=TG(ans).map(x=>'<li>'+x+'</li>').join('');
@@ -347,7 +356,7 @@ const finish=()=>{
  $('gsub').textContent=top.n+'이 좋다면 여기도 잘 맞을 거예요.';
  $('cgems').textContent=G[k].map(g=>g[0]).join(' · ');
  $('gems').innerHTML=G[k].map((g,n)=>'<div class="gem"><small>'+(n+2)+'위</small><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join('');
- $('copied').textContent='';
+ $('copied').textContent='';$('shint').textContent='인스타 스토리·카톡·X로 바로 보낼 수 있어요';
  location.hash='result';
  show('result');
 };
@@ -355,6 +364,61 @@ $('start').addEventListener('click',()=>{i=0;ans=[];draw();show('quiz')});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[i]=+b.dataset.j;i++;if(i<Q.length)draw();else finish()});
 $('back').addEventListener('click',()=>{if(i>0){i--;ans.length=i;draw()}});
 $('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show('intro')});
+// 결과 카드를 화면에 보이는 그대로 1080×1920 이미지로 그림
+const cardImage=async()=>{
+ await document.fonts.ready;
+ const card=$('card'),R=card.getBoundingClientRect(),S=1080/R.width;
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');
+ const box=el=>{const b=el.getBoundingClientRect();return{l:(b.left-R.left)*S,t:(b.top-R.top)*S,w:b.width*S,h:b.height*S}};
+ x.fillStyle='#16131a';x.fillRect(0,0,1080,1920);
+ const bg=$('rbg');
+ if(bg.naturalWidth){const iw=bg.naturalWidth,ih=bg.naturalHeight,sc=Math.max(1080/iw,1920/ih),dw=iw*sc,dh=ih*sc;
+  const pos=(getComputedStyle(bg).objectPosition||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
+  x.drawImage(bg,(1080-dw)*pos[0],(1920-dh)*(pos[1]??.5),dw,dh)}
+ const g=x.createLinearGradient(0,0,0,1920);
+ [[0,.78],[.24,.25],[.38,0],[.48,.12],[.64,.78],[1,.94]].forEach(([o,a])=>g.addColorStop(o,'rgba(10,8,12,'+a+')'));
+ x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const ch=$('rchar');
+ if(ch.naturalWidth){const b=box(ch.parentNode),sc=Math.min(b.w/ch.naturalWidth,b.h/ch.naturalHeight),dw=ch.naturalWidth*sc,dh=ch.naturalHeight*sc;
+  const sh=x.createRadialGradient(b.l+b.w/2,b.t+b.h*.98,0,b.l+b.w/2,b.t+b.h*.98,b.w*.18);sh.addColorStop(0,'rgba(0,0,0,.45)');sh.addColorStop(1,'rgba(0,0,0,0)');
+  x.save();x.translate(0,b.t+b.h*.98);x.scale(1,.25);x.translate(0,-(b.t+b.h*.98));x.fillStyle=sh;x.fillRect(b.l,b.t+b.h*.98-b.w*.18,b.w,b.w*.36);x.restore();
+  x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=10*S;x.shadowOffsetY=4*S;x.drawImage(ch,b.l+(b.w-dw)/2,b.t+b.h-dh,dw,dh);x.restore()}
+ const text=(el,str)=>{const cs=getComputedStyle(el),b=box(el),fs=parseFloat(cs.fontSize)*S,lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2)*S;
+  x.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;x.fillStyle=cs.color;x.globalAlpha=op(el);x.textBaseline='middle';x.textAlign=cs.textAlign==='right'?'right':'left';
+  try{x.letterSpacing=(parseFloat(cs.letterSpacing)||0)*S+'px'}catch(e){}
+  const lines=str!=null?[str]:domLines(el);
+  const top=b.t+(b.h-lh*lines.length)/2;
+  lines.forEach((ln,i)=>x.fillText(ln,x.textAlign==='right'?b.l+b.w:b.l,top+lh*(i+.5)));x.globalAlpha=1};
+ // 화면에서 실제로 줄바꿈된 위치 그대로 읽어 옴
+ const domLines=el=>{const out=[];let last=null,cur='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rg=document.createRange();
+  for(let n=w.nextNode();n;n=w.nextNode())for(let i=0;i<n.data.length;i++){rg.setStart(n,i);rg.setEnd(n,i+1);const r=rg.getClientRects()[0];const ch=n.data[i];
+   if(r&&ch.trim()&&last!==null&&r.top-last>r.height*.5){out.push(cur.trim());cur=''}if(r&&ch.trim())last=r.top;cur+=ch}
+  out.push(cur.trim());return out.filter(Boolean)};
+ const op=el=>{let o=1;for(let e=el;e&&e!==card;e=e.parentElement)o*=+getComputedStyle(e).opacity;return o};
+ [card.querySelector('.brand'),$('rname'),$('rtype'),card.querySelector('.clab'),$('cname'),$('cline')].forEach(el=>text(el));
+ [...$('ctags').children].forEach(li=>{const b=box(li),cs=getComputedStyle(li);x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.roundRect(b.l,b.t,b.w,b.h,b.h/2);x.fill();
+  x.font=cs.fontWeight+' '+parseFloat(cs.fontSize)*S+'px '+cs.fontFamily;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(li.textContent,b.l+b.w/2,b.t+b.h/2)});
+ const more=card.querySelector('.cmore');text(more,'결이 비슷한 동네 '+$('cgems').textContent);
+ card.querySelectorAll('.cfoot p').forEach(p=>text(p));
+ return new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+};
+const fileName=()=>'서울동네_'+$('rname').textContent+'.jpg';
+const saveBlob=b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const busy=(on)=>{['simg','ssave'].forEach(id=>$(id).disabled=on)};
+$('simg').addEventListener('click',async()=>{
+ busy(true);$('shint').textContent='이미지 만드는 중…';
+ try{const b=await cardImage();const f=new File([b],fileName(),{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f]});$('shint').textContent='공유했어요!'}catch(e){$('shint').textContent=e.name==='AbortError'?'인스타 스토리·카톡·X로 바로 보낼 수 있어요':'공유가 안 돼서 이미지로 저장할게요';if(e.name!=='AbortError')saveBlob(b)}
+  }else{saveBlob(b);$('shint').textContent='이 기기는 바로 공유가 안 돼서 이미지로 저장했어요'}
+ }catch(e){$('shint').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요'}
+ busy(false);
+});
+$('ssave').addEventListener('click',async()=>{
+ busy(true);$('shint').textContent='이미지 만드는 중…';
+ try{saveBlob(await cardImage());$('shint').textContent='저장했어요. 사진첩이나 다운로드 폴더를 확인해 보세요'}catch(e){$('shint').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요'}
+ busy(false);
+});
 $('share').addEventListener('click',async()=>{
  const url=location.href.split('#')[0];
  const txt='[나랑 맞는 서울 동네는?] 나는 '+$('rname').textContent+'! 거기 살 것 같은 나는 "'+$('cname').textContent+'" 너도 해봐 → '+url;
