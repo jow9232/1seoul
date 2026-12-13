@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나랑 맞는 서울 동네</title>
+<meta name="claude:search" content="열 개의 질문에 답하면 서울 열두 동네 중 나와 가장 잘 맞는 동네를 알려주는 성향 테스트입니다. 감 색 바탕에 지붕과 언덕, 한강을 그린 일러스트로 시작하고, 결과 카드에 동네 분위기와 어울리는 사람, 2·3위 동네를 막대로 보여줍니다. 심리테스트, 동네 궁합 테스트와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1117);--ink:light-dark(#1d1420,#f6eee8);--soft:light-dark(#6b5a63,#bfaeb5);--band:light-dark(#ff6a3d,#c8461f);--card:light-dark(#fff5ef,#271a22);--line:light-dark(#f0ddd2,#3a2a33);--acc:light-dark(#2f4fe0,#8ea2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro .hero{background:var(--band);color:#fff;padding-top:36px}
+#intro h1{font-size:clamp(38px,8vw,56px)}
+#intro .sub{font-size:17px;margin:12px 0 0;max-width:30em;opacity:.95}
+#intro svg{display:block;width:100%;height:auto;margin-top:18px}
+#intro .go{padding:28px 0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.meta{color:var(--soft);font-size:14px;margin-top:12px}
+</style>
+<section id="intro">
+  <div class="hero">
+    <div class="wrap">
+      <h1>나랑 맞는<br>서울 동네는 어디?</h1>
+      <p class="sub">주말 아침, 골목 취향, 퇴근길 기분까지. 질문 10개에 답하면 서울 12개 동네 중 당신과 제일 잘 맞는 곳을 알려드려요.</p>
+    </div>
+    <svg viewBox="0 0 720 230" aria-hidden="true">
+      <path d="M0 120 Q120 60 230 95 T470 80 T720 100 V230 H0Z" fill="#ff8c63"/>
+      <rect x="512" y="18" width="8" height="70" fill="#fff4ea"/>
+      <rect x="503" y="30" width="26" height="12" rx="4" fill="#fff4ea"/>
+      <rect x="514" y="6" width="4" height="14" fill="#fff4ea"/>
+      <path d="M440 95 Q516 40 600 95Z" fill="#ffa47f"/>
+      <g fill="#ffd9c4">
+        <path d="M30 150 l40 -32 l40 32 v40 h-80z"/><path d="M120 160 h70 v-46 h-70z"/>
+        <path d="M200 150 l35 -28 l35 28 v40 h-70z"/><path d="M290 140 h46 v50 h-46z"/>
+        <path d="M350 152 l44 -34 l44 34 v38 h-88z"/><path d="M455 132 h60 v58 h-60z"/>
+        <path d="M530 150 l38 -30 l38 30 v40 h-76z"/><path d="M620 145 h70 v45 h-70z"/>
+      </g>
+      <g fill="#ff6a3d">
+        <rect x="58" y="160" width="12" height="14"/><rect x="140" y="128" width="12" height="12"/><rect x="164" y="128" width="12" height="12"/>
+        <rect x="228" y="160" width="12" height="14"/><rect x="304" y="152" width="10" height="12"/><rect x="384" y="160" width="12" height="14"/>
+        <rect x="468" y="144" width="10" height="12"/><rect x="492" y="144" width="10" height="12"/><rect x="560" y="160" width="12" height="14"/><rect x="640" y="156" width="12" height="12"/>
+      </g>
+      <path d="M0 190 H720 V230 H0Z" fill="#3b5bdb"/>
+      <path d="M0 200 Q180 192 360 200 T720 200" stroke="#9fb3ff" stroke-width="3" fill="none"/>
+      <path d="M60 214 Q240 206 420 214 T720 212" stroke="#6f88f0" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div class="wrap go">
+    <button class="btn" id="start">테스트 시작하기</button>
+    <p class="meta">약 2분 · 정답은 없어요, 끌리는 걸 고르세요</p>
+  </div>
+</section>
+
+<style>
+#quiz{display:none;padding:28px 0 48px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--band);width:0;transition:width .3s}
+.count{color:var(--soft);font-size:14px;margin:10px 0 18px}
+#q{font-size:clamp(28px,6vw,38px);margin-bottom:22px}
+#opts{display:grid;gap:12px}
+#opts button{text-align:left;min-height:60px;padding:14px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:17px;transition:border-color .15s,transform .15s}
+#opts button:hover{border-color:var(--band)}
+#opts button:active{transform:scale(.98)}
+#back{margin-top:20px;background:none;border:0;color:var(--soft);min-height:44px;padding:0}
+</style>
+<section id="quiz">
+  <div class="wrap">
+    <div class="bar"><i id="prog"></i></div>
+    <p class="count" id="count"></p>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <button id="back">← 이전 질문</button>
+  </div>
+</section>
+
+<style>
+#result{display:none}
+#result .top{background:var(--band);color:#fff;padding:32px 0 36px}
+#result .lab{font-weight:700;opacity:.9;margin:0}
+#rname{font-size:clamp(48px,12vw,76px);margin:6px 0 4px}
+#rtype{font-size:20px;font-weight:700;margin:0}
+.body{padding:28px 0 8px}
+.body p{margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.who{background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:28px}
+.who b{display:block;margin-bottom:4px}
+h3{font-size:18px;margin:0 0 14px}
+.rank{display:grid;gap:12px;margin-bottom:30px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:15px}
+.row .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--band);border-radius:99px}
+.row:not(:first-child) .t i{background:var(--acc)}
+.row span:last-child{text-align:right;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+#copied{color:var(--soft);font-size:14px;min-height:1.6em;margin:0 0 24px}
+.next{border-top:2px dashed var(--line);padding:22px 0 44px;color:var(--soft);font-size:15px}
+.next b{color:var(--ink)}
+</style>
+<section id="result">
+  <div class="top">
+    <div class="wrap">
+      <p class="lab">당신과 가장 잘 맞는 동네</p>
+      <h2 id="rname"></h2>
+      <p id="rtype"></p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p id="rdesc"></p>
+    <ul class="tags" id="rtags"></ul>
+    <div class="who"><b>이런 사람에게 딱</b><span id="rwho"></span></div>
+    <h3>나와의 궁합 순위</h3>
+    <div class="rank" id="rank"></div>
+    <div class="acts">
+      <button class="btn" id="share">결과 문구 복사</button>
+      <button class="btn ghost" id="again">다시 하기</button>
+    </div>
+    <p id="copied" aria-live="polite"></p>
+    <div class="next"><b>다음 버전 예고</b><br>직장 위치와 예산을 넣으면, 서울에서 밀려나도 출퇴근이 현실적인 경기도 동네까지 추천해 드릴 예정이에요.</div>
+  </div>
+</section>
+
+<script>
+{
+const D={
+ yh:{n:'연희동',t:'취향 확실한 조용한 동네파',d:'낮은 주택가 골목 사이에 작은 카페, 빵집, 서점이 숨어 있는 동네예요. 신촌·홍대가 코앞이지만 한 블록만 들어오면 놀랄 만큼 조용해요.',k:['주택가 골목','동네 빵집','산책','사러가쇼핑'],w:'북적이는 건 싫지만 내 단골집 몇 곳은 꼭 있어야 하는 사람'},
+ mw:{n:'망원동',t:'시장과 한강을 다 가진 생활파',d:'망원시장에서 장 보고 저녁엔 한강공원까지 걸어가는 생활이 가능한 동네예요. 1인 가구가 많고 작은 가게들이 꾸준히 생겨요.',k:['망원시장','한강공원','1인 가구','소품숍'],w:'화려함보다 매일의 생활이 즐거운 게 중요한 사람'},
+ ss:{n:'성수동',t:'트렌드 최전선파',d:'공장과 창고를 고친 카페, 매주 바뀌는 팝업스토어로 서울에서 가장 빠르게 변하는 동네예요. 서울숲이 가까워 숨 돌릴 곳도 있어요.',k:['팝업스토어','공장 개조 카페','서울숲','브랜드 쇼룸'],w:'새로 생긴 걸 제일 먼저 보고 싶고 북적임에서 에너지를 받는 사람'},
+ ml:{n:'문래동',t:'낡은 것에서 낭만 찾는 파',d:'철공소가 아직 돌아가는 골목 사이로 작업실과 술집, 카페가 섞여 있는 동네예요. 낮과 밤의 얼굴이 완전히 달라요.',k:['철공소 골목','예술 작업실','숨은 술집','레트로'],w:'반짝이는 새것보다 이야기가 있는 공간에 끌리는 사람'},
+ sc:{n:'서촌',t:'고즈넉한 산책파',d:'경복궁 서쪽, 한옥과 오래된 골목이 남아 있는 동네예요. 통인시장과 인왕산이 가깝고, 천천히 걷기 좋은 길이 많아요.',k:['한옥 골목','인왕산','통인시장','작은 미술관'],w:'퇴근 후 천천히 걷는 시간이 하루의 보상인 사람'},
+ hb:{n:'해방촌',t:'언덕 위 야경파',d:'남산 아래 가파른 언덕에 자리 잡은 동네예요. 루프탑에서 내려다보는 야경과 여러 나라 사람들이 섞인 분위기가 매력이에요.',k:['루프탑','남산 뷰','다국적','언덕길'],w:'계단 좀 오르더라도 창밖 풍경이 중요한 낭만가'},
+ sb:{n:'성북동',t:'고요한 은둔 취향파',d:'큰 주택과 오래된 담장, 길상사 같은 조용한 명소가 있는 동네예요. 도심 가까이에서 이렇게 고요할 수 있나 싶은 곳이에요.',k:['고요함','길상사','미술관','언덕 주택가'],w:'사람 많은 곳은 피곤하고, 조용함에 돈을 쓸 줄 아는 사람'},
+ js:{n:'잠실',t:'다 갖춘 편의파',d:'석촌호수와 올림픽공원, 대형 쇼핑몰까지 걸어서 닿는 동네예요. 대단지 아파트가 많아 생활 인프라는 서울 최상급이에요.',k:['석촌호수','올림픽공원','대단지','쇼핑몰'],w:'감성보다 편하고 확실한 생활이 먼저인 사람'},
+ md:{n:'목동',t:'안정적인 생활 설계파',d:'계획도시답게 길이 반듯하고 학원가와 공원, 상권이 잘 정리된 동네예요. 안양천을 따라 산책하거나 달리기 좋아요.',k:['계획도시','학원가','안양천','대단지'],w:'미래를 차근차근 설계하고, 예측 가능한 생활이 편한 사람'},
+ gr:{n:'공릉동',t:'숲길 끼고 사는 실속파',d:'폐선 부지를 공원으로 만든 경춘선숲길이 동네를 가로질러요. 대학가라 물가가 착하고 분위기가 소박해요.',k:['경춘선숲길','대학가','가성비','조용한 주거'],w:'집값은 아끼고 산책길은 포기 못 하는 사람'},
+ hj:{n:'합정',t:'어디든 가는 허브파',d:'2호선과 6호선이 만나 서울 어디든 가기 편한 동네예요. 공연장, 카페, 서점이 많고 망원·상수와도 걸어서 이어져요.',k:['2·6호선','라이브 공연','카페 거리','교통 허브'],w:'약속이 많고 동네 밖으로도 자주 나가는 사람'},
+ hn:{n:'한남동',t:'감도 높은 어른파',d:'갤러리와 편집숍, 다이닝이 모인 서울에서 가장 세련된 동네 중 하나예요. 미술관 산책과 좋은 식당이 일상인 곳이에요.',k:['갤러리','편집숍','다이닝','미술관'],w:'좋은 것을 알아보는 눈이 있고 거기에 투자하는 사람'}
+};
+const Q=[
+ ['주말 아침, 눈 뜨면 제일 먼저?',[['동네 카페에서 느긋하게 브런치',['yh','sc']],['한강이나 공원으로 산책·러닝',['mw','js','gr']],['오후까지 푹 잔다, 밤이 본게임',['hb','hj','ml']],['팝업스토어 오픈런',['ss','hn']]]],
+ ['살 동네에서 제일 중요한 건?',[['조용함',['sb','yh','sc']],['교통',['hj','md']],['분위기와 감성',['ml','ss','hb','hj']],['생활 편의 (마트, 병원, 학원)',['md','js','gr']]]],
+ ['마음이 가는 골목 풍경은?',[['한옥 지붕과 돌담',['sc','sb']],['철공소 사이 숨은 가게',['ml','ss']],['낮은 주택과 작은 가게들',['yh','mw','gr']],['언덕에서 내려다보는 야경',['hb','hn']]]],
+ ['친구와 저녁 약속, 어디로?',[['시장 골목 노포',['mw','ml']],['와인바나 다이닝',['hn','yh','sc']],['쇼핑몰 식당가',['js','md']],['라이브 음악 나오는 펍',['hj','hb']]]],
+ ['집 앞에 딱 하나 생긴다면?',[['넓은 공원과 호수',['js','md']],['독립서점',['yh','sc','mw']],['갤러리나 편집숍',['hn','ss','sb']],['나무 많은 숲길',['gr','sb']]]],
+ ['사람 많은 곳에 가면 나는?',[['에너지를 받는다',['ss','hj','hb']],['가끔은 괜찮다',['mw','ml','js']],['금방 지친다',['sb','gr','yh']]]],
+ ['집 고를 때 타협할 수 있는 건?',[['좀 낡아도 감성 있으면 OK',['ml','hb','sc']],['비싸도 동네 분위기가 중요',['hn','sb']],['신축·대단지가 최고',['js','md']],['무조건 가성비',['gr','mw']]]],
+ ['이웃이 이런 사람들이면 좋겠다',[['작업하는 예술가들',['ml','yh','sb']],['아이 키우는 가족들',['md','js']],['비슷한 또래 1인 가구',['mw','hj','gr','ss']],['다양한 나라에서 온 사람들',['hb','hn']]]],
+ ['퇴근길, 기분 전환은?',[['한강 바람 쐬기',['mw','hj']],['단골 바에서 한 잔',['ml','hb','sc']],['쇼핑 구경',['ss','js','hn']],['곧장 집, 조용히 쉬기',['md','sb','gr']]]],
+ ['나를 한 단어로 표현하면?',[['취향',['yh','hn','sc']],['트렌드',['ss','hj']],['실속',['gr','md','js']],['낭만',['hb','ml','mw']]]]
+];
+const max={};Q.forEach(q=>q[1].forEach(o=>o[1].forEach(k=>max[k]=(max[k]||0)+1)));
+const $=id=>document.getElementById(id);
+let i=0,ans=[];
+const show=s=>{['intro','quiz','result'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+const draw=()=>{
+ const [t,os]=Q[i];
+ $('prog').style.width=(i/Q.length*100)+'%';
+ $('count').textContent=(i+1)+' / '+Q.length;
+ $('q').textContent=t;
+ $('opts').innerHTML=os.map((o,j)=>'<button data-j="'+j+'">'+o[0]+'</button>').join('');
+ $('back').style.visibility=i?'visible':'hidden';
+};
+const finish=()=>{
+ const sc={};Object.keys(D).forEach(k=>sc[k]=0);
+ ans.forEach((j,n)=>Q[n][1][j][1].forEach(k=>sc[k]++));
+ const r=Object.keys(D).map(k=>({k,p:sc[k]/max[k],s:sc[k]})).sort((a,b)=>b.p-a.p||b.s-a.s);
+ const top=D[r[0].k];
+ $('rname').textContent=top.n;$('rtype').textContent=top.t;$('rdesc').textContent=top.d;$('rwho').textContent=top.w;
+ $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
+ const hi=r[0].p||1;
+ $('rank').innerHTML=r.slice(0,3).map(x=>{const pc=Math.round(55+45*x.p/hi);return '<div class="row"><span>'+D[x.k].n+'</span><div class="t"><i style="width:'+pc+'%"></i></div><span>'+pc+'%</span></div>'}).join('');
+ $('copied').textContent='';
+ location.hash='result';
+ show('result');
+};
+$('start').addEventListener('click',()=>{i=0;ans=[];draw();show('quiz')});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[i]=+b.dataset.j;i++;if(i<Q.length)draw();else finish()});
+$('back').addEventListener('click',()=>{if(i>0){i--;ans.length=i;draw()}});
+$('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show('intro')});
+$('share').addEventListener('click',async()=>{
+ const url=location.href.split('#')[0];
+ const txt='나랑 맞는 서울 동네는 '+$('rname').textContent+' ('+$('rtype').textContent+')! 너도 해봐 → '+url;
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='복사됐어요. 카톡이나 인스타에 붙여넣어 보세요.'}
+ catch(e){$('copied').textContent=txt}
+});
+}
+</script>
+</body>
+</html>
