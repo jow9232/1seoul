@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나랑 맞는 서울 동네</title>
-<meta name="description" content="N서울타워부터 복도식 아파트까지. 질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아보세요.">
-<meta property="og:title" content="그래, 이게 서울이지. 나랑 맞는 서울 동네는?">
-<meta property="og:description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아보세요.">
+<meta name="description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아봐요.">
+<meta property="og:title" content="내가 좋아하는 서울">
+<meta property="og:description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아봐요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://thumb.wikimedia.org">
@@ -48,7 +48,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .place::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--band)}
 .place small{font-size:13px;opacity:.7;font-weight:500}
 #intro h1{font-size:clamp(40px,9vw,68px);text-wrap:balance}
-#intro h1 em{font-style:normal;color:#ffb199}
 #intro .sub{font-size:clamp(16px,2.4vw,18px);margin:16px 0 26px;max-width:28em;color:rgba(255,255,255,.86)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;transition:transform .15s}
@@ -69,10 +68,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
     <div class="topbar"><span>서울 동네 궁합 테스트</span><span id="snum"></span></div>
     <div class="wrap copy">
       <p class="place" id="place" aria-live="off"></p>
-      <h1>그래,<br><em>이게 서울이지.</em></h1>
-      <p class="sub">궁궐 옆 한옥 골목도, 복도식 아파트와 빨간 벽돌 빌라도 다 서울이에요. 질문 10개에 답하면 서울 12개 동네 중 나랑 제일 잘 맞는 곳을 알려드려요.</p>
+      <h1>내가 좋아하는<br>서울</h1>
+      <p class="sub">질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아봐요.</p>
       <div class="cta">
-        <button class="btn" id="start">내 동네 찾으러 가기 →</button>
+        <button class="btn" id="start">테스트 시작하기</button>
         <p class="meta">약 2분 · 정답은 없어요</p>
       </div>
     </div>
