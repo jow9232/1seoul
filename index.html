@@ -15,7 +15,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,.big{font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 button{font:inherit;cursor:pointer}
@@ -167,48 +167,71 @@ load(YS);go(0);
 
 <style>
 #result{display:none}
-#result .top{background:#16131a;color:#fff;padding:40px 0 40px}
-#result .lab{font-weight:700;opacity:.9;margin:0}
-#rname{font-size:clamp(48px,12vw,76px);margin:6px 0 4px}
-#rtype{font-size:20px;font-weight:700;margin:0}
+.rhero{position:relative;min-height:max(88svh,600px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#16131a;overflow:hidden;isolation:isolate}
+#rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 9s ease-out forwards}
+.rhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,8,12,.72) 0%,rgba(10,8,12,.1) 34%,rgba(10,8,12,.05) 55%,rgba(10,8,12,.85) 100%)}
+.rtop{padding-top:34px}
+.lab{font-weight:700;opacity:.9;margin:0;font-size:15px}
+#rname{font-size:clamp(52px,13vw,84px);margin:4px 0 2px}
+#rtype{font-size:clamp(18px,3.6vw,22px);font-weight:700;margin:0}
+.rbot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:26px}
+.rme{flex:1;padding-bottom:16px}
+.rme .lab{font-size:13px;opacity:.75}
+#cname{display:block;font-size:clamp(19px,4.4vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.03em;margin:4px 0 12px;text-wrap:balance}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ctags li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rchar{width:clamp(148px,36vw,240px);flex:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));animation:pop .7s cubic-bezier(.2,1.5,.4,1) .2s both}
+.rchar svg{display:block;width:100%;height:auto}
+@keyframes pop{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.rcred{position:absolute;right:12px;bottom:6px;font-size:11px;opacity:.6;margin:0}
+.rcred a{color:inherit}
 .body{padding:28px 0 8px}
 .body p{margin:0 0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
-.who{background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:28px}
+.who{background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:30px}
 .who b{display:block;margin-bottom:4px}
-h3{font-size:18px;margin:0 0 14px}
-.rank{display:grid;gap:12px;margin-bottom:30px}
-.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:15px}
-.row .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
-.row .t i{display:block;height:100%;background:var(--band);border-radius:99px}
-.row:not(:first-child) .t i{background:var(--soft)}
-.row span:last-child{text-align:right;color:var(--soft)}
+h3{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+.h3sub{color:var(--soft);font-size:14px;margin:0 0 14px!important}
+.gems{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+@media (max-width:520px){.gems{grid-template-columns:1fr}}
+.gem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.gem small{color:var(--band);font-weight:700;font-size:13px}
+.gem b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin:2px 0 4px}
+.gem p{color:var(--soft);font-size:15px;margin:0!important}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-#copied{color:var(--soft);font-size:14px;min-height:1.6em;margin:0 0 24px}
-.next{border-top:2px dashed var(--line);padding:22px 0 44px;color:var(--soft);font-size:15px}
-.next b{color:var(--ink)}
+#copied{color:var(--soft);font-size:14px;min-height:1.6em;margin:0 0 40px}
 </style>
 <section id="result">
-  <div class="top">
-    <div class="wrap">
+  <div class="rhero">
+    <img id="rbg" alt="">
+    <div class="wrap rtop">
       <p class="lab">당신과 가장 잘 맞는 동네</p>
       <h2 id="rname"></h2>
       <p id="rtype"></p>
     </div>
+    <div class="wrap rbot">
+      <div class="rme">
+        <p class="lab">이 동네에 살 것 같은 너</p>
+        <b id="cname"></b>
+        <ul class="ctags" id="ctags"></ul>
+      </div>
+      <div class="rchar" id="rchar" role="img"></div>
+    </div>
+    <p class="rcred" id="rcred"></p>
   </div>
   <div class="wrap body">
     <p id="rdesc"></p>
     <ul class="tags" id="rtags"></ul>
     <div class="who"><b>이런 사람에게 딱</b><span id="rwho"></span></div>
-    <h3>나와의 궁합 순위</h3>
-    <div class="rank" id="rank"></div>
+    <h3>결이 비슷한, 아는 사람만 아는 동네</h3>
+    <p class="h3sub" id="gsub"></p>
+    <div class="gems" id="gems"></div>
     <div class="acts">
       <button class="btn" id="share">결과 문구 복사</button>
       <button class="btn ghost" id="again">다시 하기</button>
     </div>
     <p id="copied" aria-live="polite"></p>
-    <div class="next"><b>다음 버전 예고</b><br>직장 위치와 예산을 넣으면, 서울에서 밀려나도 출퇴근이 현실적인 경기도 동네까지 추천해 드릴 예정이에요.</div>
   </div>
 </section>
 
@@ -240,6 +263,82 @@ const Q=[
  ['퇴근길, 기분 전환은?',[['한강 바람 쐬기',['mw','hj']],['단골 바에서 한 잔',['ml','hb','sc']],['쇼핑 구경',['ss','js','hn']],['곧장 집, 조용히 쉬기',['md','sb','gr']]]],
  ['나를 한 단어로 표현하면?',[['취향',['yh','hn','sc']],['트렌드',['ss','hj']],['실속',['gr','md','js']],['낭만',['hb','ml','mw']]]]
 ];
+const G={
+ yh:[['홍제동','홍제천 따라 걷는 조용한 주거지'],['후암동','남산 아래 오래된 주택가와 작은 가게']],
+ mw:[['도화동','마포역 앞, 한강공원까지 걸어가는 생활권'],['성산동','망원 옆, 성미산 마을과 동네 공동체']],
+ ss:[['신당동','중앙시장 골목에 새 가게가 생기는 "힙당동"'],['한강로동','삼각지 뒤 용리단길']],
+ ml:[['창신동','봉제 공장 골목과 언덕 위 동네'],['인현동','충무로 인쇄 골목']],
+ sc:[['부암동','인왕산 너머 조용한 산자락 동네'],['원서동','창덕궁 담장 옆 한적한 골목']],
+ hb:[['이화동','낙산공원 성곽길 야경'],['옥수동','언덕에서 내려다보는 한강']],
+ sb:[['평창동','북한산 아래 고요한 주택가와 미술관'],['정릉동','정릉 숲과 북한산 자락']],
+ js:[['마곡동','새로 계획된 동네, 서울식물원'],['고덕동','대단지 아파트와 고덕천 산책길']],
+ md:[['중계동','은행사거리 학원가와 정돈된 대단지'],['길음동','뉴타운 대단지와 편한 교통']],
+ gr:[['월곡동','오동공원 끼고 사는 가성비 주거지'],['회기동','경희대 앞 대학가, 착한 물가']],
+ hj:[['공덕동','지하철 4개 노선이 지나는 환승역, 공덕시장'],['왕십리','지하철 4개 노선이 지나는 환승역, 성동구 한가운데']],
+ hn:[['보광동','한남 옆, 오래된 골목 속 작은 가게들'],['청운동','청와대 아래 조용한 동네, 미술관 산책']]
+};
+const RP={
+ yh:['/photos/yeonhui-mainstreet.jpg','','','','50% 60%'],
+ mw:['0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','Mangwon_Hangang_Park.png','50% 50%'],
+ ss:['2/26/Brick_storefront_in_Seongsu-dong.jpg','CartoonChess','CC BY-SA 4.0','Brick_storefront_in_Seongsu-dong.jpg','50% 50%'],
+ ml:['a/a3/MullaeDong_20150204_07_%2816461901546%29.jpg','Republic of Korea','CC BY-SA 2.0','MullaeDong_20150204_07_(16461901546).jpg','40% 50%'],
+ sc:['2/25/Seochon_Village%2C_Nuha-dong.jpg','안영관 (An Yeonggwan)','KOGL Type 1','Seochon_Village,_Nuha-dong.jpg','50% 50%'],
+ hb:['5/5e/Haebangchon_%2855192350824%29.jpg','이정우 / 문화체육관광부','CC BY-SA 4.0','Haebangchon_(55192350824).jpg','50% 40%'],
+ sb:['a/a8/%EA%B8%B8%EC%83%81%EC%82%AC%28%E5%90%89%E7%A5%A5%E5%AF%BA%2C_Gilsangsa_Temple%29_091122_1.jpg','S h y numis','CC BY-SA 4.0','%EA%B8%B8%EC%83%81%EC%82%AC(%E5%90%89%E7%A5%A5%E5%AF%BA,_Gilsangsa_Temple)_091122_1.jpg','50% 50%'],
+ js:['1/1c/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg','Kth696586','CC BY-SA 4.0','%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg','50% 50%'],
+ md:['a/a7/Mok-dong_Hyperion.jpg','Bcody80','Public domain','Mok-dong_Hyperion.jpg','50% 40%'],
+ gr:['e/e0/20180106_Korail_Hwarangdae_Stn.-2.jpg','Sim1992','CC BY-SA 4.0','20180106_Korail_Hwarangdae_Stn.-2.jpg','50% 50%'],
+ hj:['0/07/Hapjeong_%28197719473%29.jpeg','Anton Strogonoff','CC BY 3.0','Hapjeong_(197719473).jpeg','50% 50%'],
+ hn:['2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg','Korea.net / KOCIS','CC BY-SA 2.0','Hannam-dong,_where_art_and_culture_meet.jpg','50% 50%']
+};
+const RL={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','KOGL Type 1':'https://www.kogl.or.kr/info/licenseType1.do','Public domain':'https://creativecommons.org/publicdomain/mark/1.0/'};
+const CN={yh:'빵 냄새 따라 골목을 걷는 산책러',mw:'대파 꽂힌 장바구니 들고 한강 가는 주민',ss:'팝업 오픈런에 성공한 얼리어답터',ml:'철공소 골목에서 뭔가 만드는 낭만러',sc:'책 한 권 들고 인왕산 아래를 걷는 사람',hb:'카메라 들고 언덕 오르는 야경 사냥꾼',sb:'화분 돌보며 조용히 사는 은둔 고수',js:'석촌호수 한 바퀴가 일과인 생활 만렙',md:'서류가방에 10년 계획을 넣고 다니는 설계자',gr:'숲길로 출퇴근하는 가성비 고수',hj:'기타 메고 약속 세 개를 뛰는 허브 인싸',hn:'와인 한 잔 들고 갤러리 도는 어른'};
+const SH={yh:'#f2c57c',mw:'#86c5a5',ss:'#4a4a5a',ml:'#7d8a99',sc:'#b9a3d6',hb:'#f08a6b',sb:'#9cb59a',js:'#6fa8e8',md:'#8fa3c7',gr:'#a3c96a',hj:'#f2a3c0',hn:'#34405a'};
+const ch=(k,a)=>{
+ const I='stroke="#222" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"',sk='#f7f2e8',sh=SH[k];
+ let o='<svg viewBox="0 0 240 330" xmlns="http://www.w3.org/2000/svg">';
+ o+='<ellipse cx="98" cy="306" rx="24" ry="14" fill="#fff" '+I+'/><ellipse cx="142" cy="306" rx="24" ry="14" fill="#fff" '+I+'/>';
+ o+='<path d="M120 140C170 142 172 210 170 245C168 290 150 304 120 304C90 304 72 290 70 245C68 210 70 142 120 140Z" fill="'+sh+'" '+I+'/><path d="M120 262V300" fill="none" '+I+'/>';
+ o+='<ellipse cx="62" cy="205" rx="17" ry="34" transform="rotate(12 62 205)" fill="'+sh+'" '+I+'/><ellipse cx="178" cy="205" rx="17" ry="34" transform="rotate(-12 178 205)" fill="'+sh+'" '+I+'/>';
+ const L=[
+  '<rect x="38" y="212" width="30" height="36" rx="4" fill="#fff" '+I+'/><rect x="38" y="222" width="30" height="12" fill="#b07d4f" '+I+'/><rect x="35" y="204" width="36" height="9" rx="3" fill="#ddd" '+I+'/>',
+  '<rect x="44" y="200" width="22" height="48" rx="8" fill="#7fd1e8" '+I+'/><rect x="48" y="190" width="14" height="11" rx="2" fill="#333" '+I+'/>',
+  '<path d="M44 22A24 24 0 1 0 70 56A18 18 0 1 1 44 22Z" fill="#ffd95a" '+I+'/><path d="M196 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd95a"/><path d="M24 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd95a"/>',
+  '<rect x="40" y="206" width="26" height="44" rx="6" fill="#222" '+I+'/><rect x="44" y="211" width="18" height="32" rx="2" fill="#8fc3ff"/>'
+ ];
+ const R={
+  yh:'<rect x="186" y="176" width="14" height="66" rx="7" transform="rotate(14 193 209)" fill="#e0a458" '+I+'/><path d="M188 190l8-3M190 204l8-3M192 218l8-3" fill="none" '+I+'/><rect x="170" y="226" width="36" height="44" rx="3" fill="#d9b98c" '+I+'/>',
+  mw:'<rect x="192" y="160" width="14" height="84" rx="6" fill="#fff" '+I+'/><path d="M199 162C192 140 186 128 178 120M200 162C206 140 214 128 224 122" fill="none" stroke="#4a9c57" stroke-width="7" stroke-linecap="round"/><rect x="166" y="230" width="44" height="42" rx="7" fill="#5a9e6f" '+I+'/>',
+  ss:'<path d="M176 236C176 216 198 216 198 236" fill="none" '+I+'/><rect x="164" y="232" width="46" height="50" rx="3" fill="#111" '+I+'/><circle cx="187" cy="257" r="7" fill="#fff"/>',
+  ml:'<rect x="180" y="196" width="11" height="58" rx="4" fill="#a9b4bd" '+I+'/><circle cx="185" cy="188" r="15" fill="#a9b4bd" '+I+'/><rect x="180" y="170" width="10" height="16" fill="'+sh+'" stroke="none"/>',
+  sc:'<rect x="168" y="212" width="36" height="46" rx="3" fill="#3f6b8c" '+I+'/><path d="M174 220h24M174 228h18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  hb:'<path d="M150 150C160 200 175 215 186 226" fill="none" '+I+'/><rect x="164" y="224" width="44" height="30" rx="6" fill="#333" '+I+'/><circle cx="186" cy="239" r="10" fill="#8aa" '+I+'/><rect x="196" y="219" width="8" height="6" fill="#333"/>',
+  sb:'<ellipse cx="176" cy="206" rx="9" ry="16" transform="rotate(-25 176 206)" fill="#6bb36b" '+I+'/><ellipse cx="198" cy="204" rx="9" ry="16" transform="rotate(25 198 204)" fill="#6bb36b" '+I+'/><path d="M170 228H206L200 262H176Z" fill="#c26a4a" '+I+'/>',
+  js:'<path d="M184 236C190 200 196 180 204 148" fill="none" stroke="#222" stroke-width="3"/><ellipse cx="206" cy="122" rx="23" ry="28" fill="#ff6b6b" '+I+'/><path d="M196 110q5-8 12-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  md:'<path d="M176 238V230H198V238" fill="none" '+I+'/><rect x="162" y="236" width="48" height="36" rx="5" fill="#7a5230" '+I+'/><path d="M162 250H210" fill="none" '+I+'/>',
+  gr:'<path d="M184 236C150 180 196 146 218 144C226 180 214 222 184 236Z" fill="#6bb36b" '+I+'/><path d="M186 232C196 200 206 176 216 150" fill="none" stroke="#2f6f2f" stroke-width="3"/>',
+  hj:'<rect x="192" y="150" width="9" height="84" rx="3" fill="#6b4423" '+I+'/><circle cx="197" cy="236" r="15" fill="#d08a3e" '+I+'/><circle cx="197" cy="262" r="20" fill="#d08a3e" '+I+'/><circle cx="197" cy="250" r="5" fill="#222"/>',
+  hn:'<path d="M172 196Q172 230 189 230Q206 230 206 196Z" fill="#7a1f3d" '+I+'/><path d="M189 230V258M177 260H201" fill="none" '+I+'/>'
+ };
+ o+=(a[0]===2?'':L[a[0]])+R[k];
+ o+='<circle cx="56" cy="238" r="13" fill="'+sk+'" '+I+'/><circle cx="184" cy="238" r="13" fill="'+sk+'" '+I+'/>';
+ if(a[0]===2)o+=L[2];
+ o+='<circle cx="120" cy="92" r="56" fill="'+sk+'" '+I+'/>';
+ o+='<ellipse cx="92" cy="106" rx="9" ry="5" fill="#ff9b8f" opacity=".7"/><ellipse cx="148" cy="106" rx="9" ry="5" fill="#ff9b8f" opacity=".7"/>';
+ const f=a[5];
+ if(f===2)o+='<path d="M93 92Q100 85 107 92M133 92Q140 85 147 92" fill="none" '+I+'/><path d="M112 111Q120 117 128 111" fill="none" '+I+'/>';
+ else o+='<ellipse cx="100" cy="90" rx="5" ry="7" fill="#222"/><ellipse cx="140" cy="90" rx="5" ry="7" fill="#222"/>'+(f===0?'<path d="M104 106Q120 132 136 106Z" fill="#c9504d" '+I+'/>':'<path d="M108 109Q120 121 132 109" fill="none" '+I+'/>');
+ const H=[
+  '<ellipse cx="112" cy="44" rx="60" ry="17" transform="rotate(-8 112 44)" fill="#b23a48" '+I+'/><rect x="106" y="20" width="7" height="12" rx="3" fill="#222"/>',
+  '<path d="M80 60L90 26Q120 14 150 26L160 60Z" fill="#e8d9b5" '+I+'/><ellipse cx="120" cy="60" rx="60" ry="10" fill="#e8d9b5" '+I+'/>',
+  '<path d="M66 66C66 16 174 16 174 66Z" fill="#3a6ea5" '+I+'/><path d="M150 64H204Q210 72 196 76H150Z" fill="#3a6ea5" '+I+'/>',
+  '<path d="M68 64C68 12 172 12 172 64Z" fill="#e76f51" '+I+'/><rect x="64" y="54" width="112" height="16" rx="8" fill="#f4a261" '+I+'/><circle cx="120" cy="16" r="11" fill="#f4a261" '+I+'/>'
+ ];
+ o+=H[a[9]];
+ if(f===2)o+='<path d="M64 96C60 22 180 22 176 96" fill="none" stroke="#333" stroke-width="9" stroke-linecap="round"/><rect x="52" y="78" width="22" height="36" rx="9" fill="#555" '+I+'/><rect x="166" y="78" width="22" height="36" rx="9" fill="#555" '+I+'/>';
+ return o+'</svg>';
+};
+const TG=a=>[['주말엔 브런치','아침엔 러닝','밤이 본게임','오픈런 전문'][a[0]],['북적임 충전형','적당히 사교형','조용히 충전형'][a[5]],['퇴근길 한강 바람','단골 바 한 잔','퇴근길 쇼핑 구경','퇴근하면 곧장 집'][a[8]],'한 단어로 '+['취향','트렌드','실속','낭만'][a[9]]];
 const max={};Q.forEach(q=>q[1].forEach(o=>o[1].forEach(k=>max[k]=(max[k]||0)+1)));
 const $=id=>document.getElementById(id);
 let i=0,ans=[];
@@ -256,11 +355,16 @@ const finish=()=>{
  const sc={};Object.keys(D).forEach(k=>sc[k]=0);
  ans.forEach((j,n)=>Q[n][1][j][1].forEach(k=>sc[k]++));
  const r=Object.keys(D).map(k=>({k,p:sc[k]/max[k],s:sc[k]})).sort((a,b)=>b.p-a.p||b.s-a.s);
- const top=D[r[0].k];
+ const k=r[0].k,top=D[k],P=RP[k];
  $('rname').textContent=top.n;$('rtype').textContent=top.t;$('rdesc').textContent=top.d;$('rwho').textContent=top.w;
  $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
- const hi=r[0].p||1;
- $('rank').innerHTML=r.slice(0,3).map(x=>{const pc=Math.round(55+45*x.p/hi);return '<div class="row"><span>'+D[x.k].n+'</span><div class="t"><i style="width:'+pc+'%"></i></div><span>'+pc+'%</span></div>'}).join('');
+ const bg=$('rbg');bg.style.objectPosition=P[4];bg.src=P[0][0]==='/'?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
+ $('rcred').innerHTML=P[1]?'사진: <a href="https://commons.wikimedia.org/wiki/File:'+P[3]+'" target="_blank" rel="noopener">'+P[1]+'</a>, <a href="'+RL[P[2]]+'" target="_blank" rel="noopener">'+P[2]+'</a>':'사진: 직접 찍은 사진';
+ $('cname').textContent=CN[k];
+ $('ctags').innerHTML=TG(ans).map(x=>'<li>'+x+'</li>').join('');
+ const rc=$('rchar');rc.innerHTML=ch(k,ans);rc.setAttribute('aria-label',CN[k]+' 캐릭터');rc.style.animation='none';void rc.offsetWidth;rc.style.animation='';
+ $('gsub').textContent=top.n+'이 좋다면 여기도 잘 맞을 거예요.';
+ $('gems').innerHTML=G[k].map((g,n)=>'<div class="gem"><small>'+(n+2)+'위</small><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join('');
  $('copied').textContent='';
  location.hash='result';
  show('result');
@@ -271,7 +375,7 @@ $('back').addEventListener('click',()=>{if(i>0){i--;ans.length=i;draw()}});
 $('again').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show('intro')});
 $('share').addEventListener('click',async()=>{
  const url=location.href.split('#')[0];
- const txt='나랑 맞는 서울 동네는 '+$('rname').textContent+' ('+$('rtype').textContent+')! 너도 해봐 → '+url;
+ const txt='나랑 맞는 서울 동네는 '+$('rname').textContent+'! 거기 살 것 같은 나는 "'+$('cname').textContent+'" 너도 해봐 → '+url;
  try{await navigator.clipboard.writeText(txt);$('copied').textContent='복사됐어요. 카톡이나 인스타에 붙여넣어 보세요.'}
  catch(e){$('copied').textContent=txt}
 });
