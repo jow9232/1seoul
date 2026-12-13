@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나랑 맞는 서울 동네</title>
-<meta name="claude:search" content="열 개의 질문에 답하면 서울 열두 동네 중 나와 가장 잘 맞는 동네를 알려주는 성향 테스트입니다. 감 색 바탕에 지붕과 언덕, 한강을 그린 일러스트로 시작하고, 결과 카드에 동네 분위기와 어울리는 사람, 2·3위 동네를 막대로 보여줍니다. 심리테스트, 동네 궁합 테스트와 비슷합니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="N서울타워부터 복도식 아파트까지. 질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아보세요.">
+<meta property="og:title" content="그래, 이게 서울이지. 나랑 맞는 서울 동네는?">
+<meta property="og:description" content="질문 10개로 서울 12개 동네 중 나와 맞는 곳을 찾아보세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1117);--ink:light-dark(#1d1420,#f6eee8);--soft:light-dark(#6b5a63,#bfaeb5);--band:light-dark(#ff6a3d,#c8461f);--card:light-dark(#fff5ef,#271a22);--line:light-dark(#f0ddd2,#3a2a33);--acc:light-dark(#2f4fe0,#8ea2ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1117);--ink:light-dark(#1d1420,#f6eee8);--soft:light-dark(#6b5a63,#bfaeb5);--band:light-dark(#ff5b37,#ff6b4a);--card:light-dark(#f6f4f2,#221c20);--line:light-dark(#e8e3df,#3a3036);--acc:light-dark(#2f4fe0,#8ea2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.big{font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -23,48 +26,101 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 <body>
 
 <style>
-#intro .hero{background:var(--band);color:#fff;padding-top:36px}
-#intro h1{font-size:clamp(38px,8vw,56px)}
-#intro .sub{font-size:17px;margin:12px 0 0;max-width:30em;opacity:.95}
-#intro svg{display:block;width:100%;height:auto;margin-top:18px}
-#intro .go{padding:28px 0 40px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
+#intro{background:#0e0c10;color:#fff}
+.hero{position:relative;min-height:max(100svh,580px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2;margin:0;padding:0;list-style:none}
+.slides li{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slides li.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);transform:scale(1.1);transform-origin:var(--o,50% 50%)}
+.slides li.on img{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,8,12,.92) 0%,rgba(10,8,12,.55) 38%,rgba(10,8,12,.05) 65%,rgba(10,8,12,.45) 100%)}
+.segs{display:flex;gap:4px;padding:14px max(20px,env(safe-area-inset-left,0px)) 0}
+.segs i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.segs i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.segs i.done::after{width:100%}
+.segs i.now::after{animation:fill var(--d,4.5s) linear forwards}
+@keyframes fill{to{width:100%}}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600}
+.topbar span:last-child{opacity:.75;font-variant-numeric:tabular-nums}
+.hero .copy{margin-top:auto;padding-bottom:36px;width:100%}
+.place{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:6px 14px 6px 10px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 0 18px;transition:opacity .4s}
+.place::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--band)}
+.place small{font-size:13px;opacity:.7;font-weight:500}
+#intro h1{font-size:clamp(40px,9vw,68px);text-wrap:balance}
+#intro h1 em{font-style:normal;color:#ffb199}
+#intro .sub{font-size:clamp(16px,2.4vw,18px);margin:16px 0 26px;max-width:28em;color:rgba(255,255,255,.86)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+#start{background:#fff;color:#111;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#start:hover{background:#ffe9e1}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.meta{color:var(--soft);font-size:14px;margin-top:12px}
+.meta{color:rgba(255,255,255,.7);font-size:14px;margin:0}
+.credit{padding:14px 0 22px;font-size:12px;color:rgba(255,255,255,.55)}
+.credit summary{cursor:pointer;width:max-content}
+.credit ol{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}
+.credit a{color:inherit}
 </style>
 <section id="intro">
   <div class="hero">
-    <div class="wrap">
-      <h1>나랑 맞는<br>서울 동네는 어디?</h1>
-      <p class="sub">주말 아침, 골목 취향, 퇴근길 기분까지. 질문 10개에 답하면 서울 12개 동네 중 당신과 제일 잘 맞는 곳을 알려드려요.</p>
+    <ul class="slides" id="slides" aria-hidden="true"></ul>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+    <div class="topbar"><span>서울 동네 궁합 테스트</span><span id="snum"></span></div>
+    <div class="wrap copy">
+      <p class="place" id="place" aria-live="off"></p>
+      <h1>그래,<br><em>이게 서울이지.</em></h1>
+      <p class="sub">궁궐 옆 한옥 골목도, 복도식 아파트와 빨간 벽돌 빌라도 다 서울이에요. 질문 10개에 답하면 서울 12개 동네 중 나랑 제일 잘 맞는 곳을 알려드려요.</p>
+      <div class="cta">
+        <button class="btn" id="start">내 동네 찾으러 가기 →</button>
+        <p class="meta">약 2분 · 정답은 없어요</p>
+      </div>
     </div>
-    <svg viewBox="0 0 720 230" aria-hidden="true">
-      <path d="M0 120 Q120 60 230 95 T470 80 T720 100 V230 H0Z" fill="#ff8c63"/>
-      <rect x="512" y="18" width="8" height="70" fill="#fff4ea"/>
-      <rect x="503" y="30" width="26" height="12" rx="4" fill="#fff4ea"/>
-      <rect x="514" y="6" width="4" height="14" fill="#fff4ea"/>
-      <path d="M440 95 Q516 40 600 95Z" fill="#ffa47f"/>
-      <g fill="#ffd9c4">
-        <path d="M30 150 l40 -32 l40 32 v40 h-80z"/><path d="M120 160 h70 v-46 h-70z"/>
-        <path d="M200 150 l35 -28 l35 28 v40 h-70z"/><path d="M290 140 h46 v50 h-46z"/>
-        <path d="M350 152 l44 -34 l44 34 v38 h-88z"/><path d="M455 132 h60 v58 h-60z"/>
-        <path d="M530 150 l38 -30 l38 30 v40 h-76z"/><path d="M620 145 h70 v45 h-70z"/>
-      </g>
-      <g fill="#ff6a3d">
-        <rect x="58" y="160" width="12" height="14"/><rect x="140" y="128" width="12" height="12"/><rect x="164" y="128" width="12" height="12"/>
-        <rect x="228" y="160" width="12" height="14"/><rect x="304" y="152" width="10" height="12"/><rect x="384" y="160" width="12" height="14"/>
-        <rect x="468" y="144" width="10" height="12"/><rect x="492" y="144" width="10" height="12"/><rect x="560" y="160" width="12" height="14"/><rect x="640" y="156" width="12" height="12"/>
-      </g>
-      <path d="M0 190 H720 V230 H0Z" fill="#3b5bdb"/>
-      <path d="M0 200 Q180 192 360 200 T720 200" stroke="#9fb3ff" stroke-width="3" fill="none"/>
-      <path d="M60 214 Q240 206 420 214 T720 212" stroke="#6f88f0" stroke-width="2" fill="none"/>
-    </svg>
   </div>
-  <div class="wrap go">
-    <button class="btn" id="start">테스트 시작하기</button>
-    <p class="meta">약 2분 · 정답은 없어요, 끌리는 걸 고르세요</p>
+  <div class="wrap credit">
+    <details><summary>사진 출처</summary><ol id="credits"></ol><p>모든 사진은 위키미디어 공용의 자유 이용 사진이며, 화면에 맞게 잘라서 사용했어요.</p></details>
   </div>
 </section>
+<script>
+{
+const W='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const S=[
+ ['3/36/Seoul_Aerial_Shot_08.jpg','N서울타워','용산구 남산','Republic of Korea','CC BY-SA 2.0','Seoul_Aerial_Shot_08.jpg','50% 40%'],
+ ['c/c3/Gyeongbokgung%28palace%29_Geunjeongjeon%28hall%29.jpg','경복궁 근정전','종로구','Brady Bellini','CC0','Gyeongbokgung(palace)_Geunjeongjeon(hall).jpg','50% 45%'],
+ ['a/a4/Wide_view_of_Nowon-gu_Apartment_buildings.jpg','복도식 아파트 숲','노원구','Ox1997cow','CC BY-SA 3.0','Wide_view_of_Nowon-gu_Apartment_buildings.jpg','45% 88%'],
+ ['4/4a/Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg','청계천의 아침','종로구·중구','Basile Morin','CC BY-SA 4.0','Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg','50% 60%'],
+ ['3/3b/Seoul-Yongsan.gu-01.jpg','언덕 위 벽돌집들','용산구','m-louis','CC BY-SA 2.0','Seoul-Yongsan.gu-01.jpg','60% 50%'],
+ ['b/bd/Teheran-ro_Yeongdong-daero_crossing_6.jpg','테헤란로','강남구','kallerna','CC BY-SA 4.0','Teheran-ro_Yeongdong-daero_crossing_6.jpg','50% 40%'],
+ ['0/0e/Haebangchon_%2855192248983%29.jpg','남산 아래 해방촌','용산구','이정우 / 문화체육관광부','CC BY-SA 4.0','Haebangchon_(55192248983).jpg','50% 50%'],
+ ['0/0d/Bicycles_along_Han_River_at_night_20240430191634.jpg','한강 밤 자전거','한강공원','TurnOnTheNight','CC BY-SA 4.0','Bicycles_along_Han_River_at_night_20240430191634.jpg','40% 50%'],
+ ['f/f9/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','북촌 한옥 골목','종로구','S h y numis','CC BY-SA 4.0','Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','50% 55%'],
+ ['2/26/Brick_storefront_in_Seongsu-dong.jpg','빨간 벽돌 가게','성동구 성수동','CartoonChess','CC BY-SA 4.0','Brick_storefront_in_Seongsu-dong.jpg','50% 50%'],
+ ['e/ee/Ihwa_Mural_Village%2C_Ihwa-dong.jpg','이화동 언덕길','종로구','Stephen Kelly','CC BY 4.0','Ihwa_Mural_Village,_Ihwa-dong.jpg','50% 50%']
+];
+const LIC={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'};
+const src=(f,w)=>W+f+'/'+w+'px-'+f.split('/').pop();
+const big=matchMedia('(min-width:900px)').matches?1920:1280;
+const ul=document.getElementById('slides'),segs=document.getElementById('segs'),place=document.getElementById('place'),num=document.getElementById('snum');
+ul.innerHTML=S.map((x,i)=>'<li><img alt="" decoding="async" '+(i?'data-src':'src')+'="'+src(x[0],big)+'" style="--o:'+x[6]+'"></li>').join('');
+segs.innerHTML=S.map(()=>'<i></i>').join('');
+document.getElementById('credits').innerHTML=S.map(x=>'<li>'+x[1]+' · <a href="https://commons.wikimedia.org/wiki/File:'+x[5]+'" target="_blank" rel="noopener">'+x[3]+'</a>, <a href="'+LIC[x[4]]+'" target="_blank" rel="noopener">'+x[4]+'</a></li>').join('');
+const lis=[...ul.children],bars=[...segs.children],D=4500;
+const load=i=>{const im=lis[i%S.length].firstChild;if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
+let cur=-1,tm;
+const go=n=>{
+ n=(n+S.length)%S.length;load(n);load(n+1);
+ lis.forEach((l,i)=>l.classList.toggle('on',i===n));
+ bars.forEach((b,i)=>{b.className=n===0&&i>0?'':i<n?'done':i===n?'':''});
+ const b=bars[n];void b.offsetWidth;b.className='now';b.style.setProperty('--d',D+'ms');
+ place.innerHTML=S[n][1]+' <small>'+S[n][2]+'</small>';
+ num.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
+ cur=n;clearTimeout(tm);tm=setTimeout(()=>go(cur+1),D);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(document.getElementById('intro').style.display!=='none')go(cur+1)});
+window.__seoulSlides={go,stop:()=>clearTimeout(tm),cur:()=>cur};
+go(0);
+}
+</script>
 
 <style>
 #quiz{display:none;padding:28px 0 48px}
@@ -90,7 +146,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 <style>
 #result{display:none}
-#result .top{background:var(--band);color:#fff;padding:32px 0 36px}
+#result .top{background:#16131a;color:#fff;padding:40px 0 40px}
 #result .lab{font-weight:700;opacity:.9;margin:0}
 #rname{font-size:clamp(48px,12vw,76px);margin:6px 0 4px}
 #rtype{font-size:20px;font-weight:700;margin:0}
@@ -105,7 +161,7 @@ h3{font-size:18px;margin:0 0 14px}
 .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:15px}
 .row .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
 .row .t i{display:block;height:100%;background:var(--band);border-radius:99px}
-.row:not(:first-child) .t i{background:var(--acc)}
+.row:not(:first-child) .t i{background:var(--soft)}
 .row span:last-child{text-align:right;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 #copied{color:var(--soft);font-size:14px;min-height:1.6em;margin:0 0 24px}
@@ -166,7 +222,7 @@ const Q=[
 const max={};Q.forEach(q=>q[1].forEach(o=>o[1].forEach(k=>max[k]=(max[k]||0)+1)));
 const $=id=>document.getElementById(id);
 let i=0,ans=[];
-const show=s=>{['intro','quiz','result'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+const show=s=>{['intro','quiz','result'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0);const sl=window.__seoulSlides;if(sl){s==='intro'?sl.go(sl.cur()+1):sl.stop()}};
 const draw=()=>{
  const [t,os]=Q[i];
  $('prog').style.width=(i/Q.length*100)+'%';
