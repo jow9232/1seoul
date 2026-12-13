@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
     </div>
   </div>
   <div class="wrap credit">
-    <details><summary>사진 출처</summary><ol id="credits"></ol><p>연희동 사진 3장은 이 테스트를 만든 사람이 직접 찍었고, 나머지는 위키미디어 공용의 자유 이용 사진이에요. 화면에 맞게 잘라서 사용했어요.</p></details>
+    <details><summary>사진 출처</summary><ol id="credits"></ol><p>연희동 사진은 이 테스트를 만든 사람이 1년 반 동안 살면서 직접 찍었고, 나머지는 위키미디어 공용의 자유 이용 사진이에요. 화면에 맞게 잘라서 사용했어요.</p></details>
   </div>
 </section>
 <script>
@@ -86,31 +86,42 @@ const W='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
 const S=[
  ['3/36/Seoul_Aerial_Shot_08.jpg','N서울타워','용산구 남산','Republic of Korea','CC BY-SA 2.0','Seoul_Aerial_Shot_08.jpg','50% 40%'],
  ['c/c3/Gyeongbokgung%28palace%29_Geunjeongjeon%28hall%29.jpg','경복궁 근정전','종로구','Brady Bellini','CC0','Gyeongbokgung(palace)_Geunjeongjeon(hall).jpg','50% 45%'],
- ['/photos/yeonhui-alley.jpg','연희동 주택가 골목','서대문구','직접 찍은 사진','','','50% 62%'],
  ['a/a4/Wide_view_of_Nowon-gu_Apartment_buildings.jpg','복도식 아파트 숲','노원구','Ox1997cow','CC BY-SA 3.0','Wide_view_of_Nowon-gu_Apartment_buildings.jpg','45% 88%'],
  ['4/4a/Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg','청계천의 아침','종로구·중구','Basile Morin','CC BY-SA 4.0','Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg','50% 60%'],
- ['/photos/yeonhui-waterfall.jpg','홍제천 인공폭포','서대문구 연희동','직접 찍은 사진','','','50% 40%'],
  ['3/3b/Seoul-Yongsan.gu-01.jpg','언덕 위 벽돌집들','용산구','m-louis','CC BY-SA 2.0','Seoul-Yongsan.gu-01.jpg','60% 50%'],
  ['b/bd/Teheran-ro_Yeongdong-daero_crossing_6.jpg','테헤란로','강남구','kallerna','CC BY-SA 4.0','Teheran-ro_Yeongdong-daero_crossing_6.jpg','50% 40%'],
  ['0/0e/Haebangchon_%2855192248983%29.jpg','남산 아래 해방촌','용산구','이정우 / 문화체육관광부','CC BY-SA 4.0','Haebangchon_(55192248983).jpg','50% 50%'],
- ['/photos/yeonhui-night.jpg','밤의 연희로','서대문구 연희동','직접 찍은 사진','','','50% 55%'],
  ['0/0d/Bicycles_along_Han_River_at_night_20240430191634.jpg','한강 밤 자전거','한강공원','TurnOnTheNight','CC BY-SA 4.0','Bicycles_along_Han_River_at_night_20240430191634.jpg','40% 50%'],
  ['f/f9/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','북촌 한옥 골목','종로구','S h y numis','CC BY-SA 4.0','Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','50% 55%'],
  ['2/26/Brick_storefront_in_Seongsu-dong.jpg','빨간 벽돌 가게','성동구 성수동','CartoonChess','CC BY-SA 4.0','Brick_storefront_in_Seongsu-dong.jpg','50% 50%'],
  ['e/ee/Ihwa_Mural_Village%2C_Ihwa-dong.jpg','이화동 언덕길','종로구','Stephen Kelly','CC BY 4.0','Ihwa_Mural_Village,_Ihwa-dong.jpg','50% 50%']
 ];
+const Y=[
+ ['/photos/yeonhui-mainstreet.jpg','연희동 메인 거리','서대문구 연희동','50% 60%'],
+ ['/photos/yeonhui-studio.jpg','연희동사진관','서대문구 연희동','52% 45%'],
+ ['/photos/yeonhui-alley.jpg','연희동 주택가 골목','서대문구 연희동','50% 62%'],
+ ['/photos/yeonhui-festival.jpg','궁뜰어린이공원 동네 축제','서대문구 연희동','22% 60%'],
+ ['/photos/yeonhui-view.jpg','언덕에서 내려다본 연희동','서대문구 연희동','40% 60%'],
+ ['/photos/yeonhui-waterfall.jpg','홍제천 인공폭포','서대문구 연희동','50% 40%'],
+ ['/photos/yeonhui-night.jpg','밤의 연희로','서대문구 연희동','50% 55%']
+];
+const YS=2;let yk=Math.floor(Math.random()*Y.length);
+const yv=k=>[Y[k][0],Y[k][1],Y[k][2],'','','',Y[k][3]];
+S.splice(YS,0,yv(yk));
 const LIC={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'};
 const src=(f,w)=>f[0]==='/'?f:W+f+'/'+w+'px-'+f.split('/').pop();
 const big=matchMedia('(min-width:900px)').matches?1920:1280;
 const ul=document.getElementById('slides'),segs=document.getElementById('segs'),place=document.getElementById('place'),num=document.getElementById('snum');
 ul.innerHTML=S.map((x,i)=>'<li><img alt="" decoding="async" '+(i?'data-src':'src')+'="'+src(x[0],big)+'" style="--o:'+x[6]+'"></li>').join('');
 segs.innerHTML=S.map(()=>'<i></i>').join('');
-document.getElementById('credits').innerHTML=S.map(x=>'<li>'+x[1]+' · '+(x[5]?'<a href="https://commons.wikimedia.org/wiki/File:'+x[5]+'" target="_blank" rel="noopener">'+x[3]+'</a>, <a href="'+LIC[x[4]]+'" target="_blank" rel="noopener">'+x[4]+'</a>':x[3])+'</li>').join('');
+document.getElementById('credits').innerHTML='<li>연희동 사진 '+Y.length+'장 · 직접 찍은 사진 (들어올 때마다 한 장씩 바뀌어요)</li>'+S.filter((x,i)=>i!==YS).map(x=>'<li>'+x[1]+' · '+(x[5]?'<a href="https://commons.wikimedia.org/wiki/File:'+x[5]+'" target="_blank" rel="noopener">'+x[3]+'</a>, <a href="'+LIC[x[4]]+'" target="_blank" rel="noopener">'+x[4]+'</a>':x[3])+'</li>').join('');
 const lis=[...ul.children],bars=[...segs.children],D=4500;
 const load=i=>{const im=lis[i%S.length].firstChild;if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
 let cur=-1,tm;
 const go=n=>{
- n=(n+S.length)%S.length;load(n);load(n+1);
+ n=(n+S.length)%S.length;
+ if(n===0&&cur>0){yk=(yk+1)%Y.length;S[YS]=yv(yk);const im=lis[YS].firstChild;im.style.setProperty('--o',Y[yk][3]);delete im.dataset.src;im.removeAttribute('src');im.dataset.src=Y[yk][0]}
+ load(n);load(n+1);
  lis.forEach((l,i)=>l.classList.toggle('on',i===n));
  bars.forEach((b,i)=>{b.className=n===0&&i>0?'':i<n?'done':i===n?'':''});
  const b=bars[n];void b.offsetWidth;b.className='now';b.style.setProperty('--d',D+'ms');
