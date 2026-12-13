@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 <style>
 #intro{background:#0e0c10;color:#fff}
-.hero{position:relative;min-height:max(100svh,580px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:max(100svh,580px);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .slides{position:absolute;inset:0;z-index:-2;margin:0;padding:0;list-style:none}
 .slides li{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .slides li.on{opacity:1}
@@ -42,7 +42,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .segs i.now::after{animation:fill var(--d,4.5s) linear forwards}
 @keyframes fill{to{width:100%}}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600}
-.topbar span:last-child{opacity:.75;font-variant-numeric:tabular-nums}
+.topbar>span:last-child{opacity:.75;font-variant-numeric:tabular-nums}
+.tap{font-weight:500}
 .hero .copy{margin-top:auto;padding-bottom:36px;width:100%}
 .place{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:6px 14px 6px 10px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 0 18px;transition:opacity .4s}
 .place::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--band)}
@@ -65,7 +66,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
   <div class="hero">
     <ul class="slides" id="slides" aria-hidden="true"></ul>
     <div class="segs" id="segs" aria-hidden="true"></div>
-    <div class="topbar"><span>서울 동네 궁합 테스트</span><span id="snum"></span></div>
+    <div class="topbar"><span>서울 동네 궁합 테스트</span><span><span class="tap">눌러서 넘기기 · </span><span id="snum"></span></span></div>
     <div class="wrap copy">
       <p class="place" id="place" aria-live="off"></p>
       <h1>내가 좋아하는<br>서울</h1>
@@ -118,20 +119,27 @@ document.getElementById('credits').innerHTML='<li>연희동 사진 '+Y.length+'�
 const lis=[...ul.children],bars=[...segs.children],D=4500;
 const load=i=>{const im=lis[i%S.length].firstChild;if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
 let cur=-1,tm;
+let waiting=false;
+const next=()=>{if(waiting)return;const k=(cur+1)%S.length,im=lis[k].firstChild;load(k);if(im.complete&&im.naturalWidth){go(k);return}
+ waiting=true;let done=false;const f=ok=>{if(done)return;done=true;waiting=false;clearTimeout(tm);go(ok?k:k+1)};
+ im.addEventListener('load',()=>f(1),{once:true});im.addEventListener('error',()=>f(0),{once:true});tm=setTimeout(()=>f(0),8000)};
 const go=n=>{
  n=(n+S.length)%S.length;
- if(n===0&&cur>0){yk=(yk+1)%Y.length;S[YS]=yv(yk);const im=lis[YS].firstChild;im.style.setProperty('--o',Y[yk][3]);delete im.dataset.src;im.removeAttribute('src');im.dataset.src=Y[yk][0]}
+ if(n===0&&cur>0){yk=(yk+1)%Y.length;S[YS]=yv(yk);const im=lis[YS].firstChild;im.style.setProperty('--o',Y[yk][3]);delete im.dataset.src;im.src=Y[yk][0]}
  load(n);load(n+1);
  lis.forEach((l,i)=>l.classList.toggle('on',i===n));
  bars.forEach((b,i)=>{b.className=n===0&&i>0?'':i<n?'done':i===n?'':''});
  const b=bars[n];void b.offsetWidth;b.className='now';b.style.setProperty('--d',D+'ms');
  place.innerHTML=S[n][1]+' <small>'+S[n][2]+'</small>';
  num.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
- cur=n;clearTimeout(tm);tm=setTimeout(()=>go(cur+1),D);
+ cur=n;clearTimeout(tm);tm=setTimeout(next,D);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(document.getElementById('intro').style.display!=='none')go(cur+1)});
-window.__seoulSlides={go,stop:()=>clearTimeout(tm),cur:()=>cur};
-go(0);
+window.__seoulSlides={go,next,stop:()=>clearTimeout(tm),cur:()=>cur};
+const hero=document.querySelector('#intro .hero');
+hero.addEventListener('click',e=>{if(e.target.closest('button,a,details'))return;const r=hero.getBoundingClientRect();if(e.clientX-r.left<r.width*0.25)go(cur-1);else next()});
+document.addEventListener('keydown',e=>{if(document.getElementById('intro').style.display==='none')return;if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')go(cur-1)});
+load(YS);go(0);
 }
 </script>
 
