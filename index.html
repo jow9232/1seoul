@@ -106,19 +106,19 @@ const S=[
  ['e/ee/Ihwa_Mural_Village%2C_Ihwa-dong.jpg','이화동 언덕길','종로구','Stephen Kelly','CC BY 4.0','Ihwa_Mural_Village,_Ihwa-dong.jpg','50% 50%']
 ];
 const Y=[
- ['/photos/yeonhui-mainstreet.jpg','연희동 메인 거리','서대문구 연희동','50% 60%'],
- ['/photos/yeonhui-studio.jpg','연희동사진관','서대문구 연희동','52% 45%'],
- ['/photos/yeonhui-alley.jpg','연희동 주택가 골목','서대문구 연희동','50% 62%'],
- ['/photos/yeonhui-festival.jpg','궁뜰어린이공원 동네 축제','서대문구 연희동','22% 60%'],
- ['/photos/yeonhui-view.jpg','언덕에서 내려다본 연희동','서대문구 연희동','40% 60%'],
- ['/photos/yeonhui-waterfall.jpg','홍제천 인공폭포','서대문구 연희동','50% 40%'],
- ['/photos/yeonhui-night.jpg','밤의 연희로','서대문구 연희동','50% 55%']
+ ['photos/yeonhui-mainstreet.jpg','연희동 메인 거리','서대문구 연희동','50% 60%'],
+ ['photos/yeonhui-studio.jpg','연희동사진관','서대문구 연희동','52% 45%'],
+ ['photos/yeonhui-alley.jpg','연희동 주택가 골목','서대문구 연희동','50% 62%'],
+ ['photos/yeonhui-festival.jpg','궁뜰어린이공원 동네 축제','서대문구 연희동','22% 60%'],
+ ['photos/yeonhui-view.jpg','언덕에서 내려다본 연희동','서대문구 연희동','40% 60%'],
+ ['photos/yeonhui-waterfall.jpg','홍제천 인공폭포','서대문구 연희동','50% 40%'],
+ ['photos/yeonhui-night.jpg','밤의 연희로','서대문구 연희동','50% 55%']
 ];
 const YS=2;let yk=Math.floor(Math.random()*Y.length);
 const yv=k=>[Y[k][0],Y[k][1],Y[k][2],'','','',Y[k][3]];
 S.splice(YS,0,yv(yk));
 const LIC={'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'};
-const src=(f,w)=>f[0]==='/'?f:W+f+'/'+w+'px-'+f.split('/').pop();
+const src=(f,w)=>f.startsWith('photos/')?f:W+f+'/'+w+'px-'+f.split('/').pop();
 const big=matchMedia('(min-width:900px)').matches?1920:1280;
 const ul=document.getElementById('slides'),segs=document.getElementById('segs'),place=document.getElementById('place'),num=document.getElementById('snum');
 ul.innerHTML=S.map((x,i)=>'<li><img alt="" decoding="async" '+(i?'data-src':'src')+'="'+src(x[0],big)+'" style="--o:'+x[6]+'"></li>').join('');
@@ -307,7 +307,7 @@ const G={
  hn:[['보광동','한남 옆, 오래된 골목 속 작은 가게들'],['청운동','청와대 아래 조용한 동네, 미술관 산책']]
 };
 const RP={
- yh:['/photos/yeonhui-mainstreet.jpg','','','','50% 60%'],
+ yh:['photos/yeonhui-mainstreet.jpg','','','','50% 60%'],
  mw:['0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','Mangwon_Hangang_Park.png','50% 50%'],
  ss:['2/26/Brick_storefront_in_Seongsu-dong.jpg','CartoonChess','CC BY-SA 4.0','Brick_storefront_in_Seongsu-dong.jpg','50% 50%'],
  ml:['a/a3/MullaeDong_20150204_07_%2816461901546%29.jpg','Republic of Korea','CC BY-SA 2.0','MullaeDong_20150204_07_(16461901546).jpg','40% 50%'],
@@ -345,14 +345,14 @@ const finish=()=>{
  const k=r[0].k,top=D[k],P=RP[k];
  $('rname').textContent=top.n;$('rtype').textContent=top.t;$('rdesc').textContent=top.d;$('rwho').textContent=top.w;
  $('rtags').innerHTML=top.k.map(x=>'<li>'+x+'</li>').join('');
- const bg=$('rbg');bg.crossOrigin='anonymous';bg.style.objectPosition=P[4];bg.src=P[0][0]==='/'?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
+ const bg=$('rbg');bg.crossOrigin='anonymous';bg.style.objectPosition=P[4];bg.src=P[0].startsWith('photos/')?P[0]:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+P[0]+'/1280px-'+P[0].split('/').pop();
  $('rcred').innerHTML=P[1]?'사진: <a href="https://commons.wikimedia.org/wiki/File:'+P[3]+'" target="_blank" rel="noopener">'+P[1]+'</a>, <a href="'+RL[P[2]]+'" target="_blank" rel="noopener">'+P[2]+'</a>':'사진: 직접 찍은 사진';
  $('cname').textContent=CN[k];$('cline').textContent=CL[k];
  $('ctags').innerHTML=TG(ans).map(x=>'<li>'+x+'</li>').join('');
  const rc=$('rchar');clearTimeout(rc._t);rc.classList.remove('in');rc.classList.add('wait');rc.alt=top.n+'에 살 것 같은 캐릭터: '+CN[k];
  const reveal=()=>{clearTimeout(rc._t);rc.classList.remove('wait');void rc.offsetWidth;rc.classList.add('in')};
  rc.onload=reveal;rc.onerror=()=>rc.classList.remove('wait');rc._t=setTimeout(()=>rc.classList.remove('wait'),2500);
- rc.src='/characters/'+k+'.png';if(rc.complete&&rc.naturalWidth)reveal();
+ rc.src='characters/'+k+'.png';if(rc.complete&&rc.naturalWidth)reveal();
  $('gsub').textContent=top.n+'이 좋다면 여기도 잘 맞을 거예요.';
  $('cgems').textContent=G[k].map(g=>g[0]).join(' · ');
  $('gems').innerHTML=G[k].map((g,n)=>'<div class="gem"><small>'+(n+2)+'위</small><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join('');
