@@ -142,6 +142,30 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 .thumb button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1}
 .addph{cursor:pointer;width:100%}
 .cta{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#rank,#invite{padding-bottom:60px}
+#invite{background:#0e0c10;color:#fff;padding-bottom:0}
+.mosaic.one{display:block}.mosaic.one img{opacity:.9}
+.iby{margin:0 0 8px;font-weight:600;color:#ffd2c6}
+#invite h1{font-size:clamp(36px,9vw,60px)}
+.stat{margin:-20px 0 32px;padding:14px 16px;border-radius:14px;background:var(--card);font-weight:600}
+.stat b{color:var(--band)}
+.tabs{display:flex;gap:8px;margin:6px 0 16px}
+.tabs button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rlist li{display:grid;grid-template-columns:34px 56px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card)}
+.rlist.gu li{grid-template-columns:34px 1fr}
+.rlist .no{font-weight:800;font-size:20px;text-align:center}
+.rlist li:nth-child(-n+3) .no{color:var(--band)}
+.rlist img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.rlist b{display:block;line-height:1.3}
+.rlist small{display:block;color:var(--soft);font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--band)}
+.empty{padding:24px;border-radius:14px;background:var(--card);color:var(--soft);text-align:center}
+.sharebox{margin-top:24px}
+.link{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px;word-break:break-all}
+.sacts2{display:flex;flex-wrap:wrap;gap:10px}
 .mode{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:light-dark(#fff3d6,#3a2f12);color:light-dark(#6b4b00,#ffd98a);font-size:13px}
 </style>
 </head>
@@ -158,7 +182,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
         <button class="btn" id="start">월드컵 시작하기</button>
         <button class="btn ghost" id="toSubmit">우리 동네 올리기</button>
       </div>
-      <p class="meta">15번 고르면 끝 · 약 1분 · <a href="../">나랑 맞는 서울 동네 테스트</a></p>
+      <p class="meta">15번 고르면 끝 · 약 1분 · <a href="#" id="toRank">지금 순위 보기</a> · <a href="../">나랑 맞는 서울 동네 테스트</a></p>
     </div>
   </div>
 </section>
@@ -238,6 +262,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       </form>
     </div>
 
+    <p class="stat" id="wstat" hidden></p>
+
     <h3>내가 고른 길</h3>
     <p class="lead">마지막까지 남은 라인들이에요.</p>
     <ol class="path" id="path"></ol>
@@ -252,6 +278,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 
     <div class="acts">
       <button class="btn" id="again">다시 하기</button>
+      <button class="btn ghost" id="toRank2">전체 순위 보기</button>
       <a class="btn ghost" href="../" style="text-decoration:none">나랑 맞는 동네 테스트</a>
     </div>
 
@@ -291,6 +318,51 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       <button class="btn" type="submit">올리기</button>
       <p class="msg" id="smsg" aria-live="polite"></p>
     </form>
+    <div class="box hot sharebox" id="sdone" hidden>
+      <h3>내 골목 전용 링크가 생겼어요</h3>
+      <p class="lead">확인이 끝나면 이 링크로 들어온 사람의 월드컵에 내 골목이 꼭 나와요. 친구들에게 "우리 동네에 투표해 줘"라고 보내 보세요.</p>
+      <p class="link" id="slink"></p>
+      <div class="sacts2">
+        <button class="btn" id="sshare">링크 공유하기</button>
+        <button class="btn ghost" id="scopy">링크 복사</button>
+      </div>
+      <p class="msg" id="scmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="rank">
+  <div class="wrap">
+    <button class="back" id="rback">← 돌아가기</button>
+    <h2 class="stitle">서울 황금 라인 순위</h2>
+    <p class="lead" id="rsub">순위를 불러오는 중…</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabGu" aria-selected="true">구 대항전</button>
+      <button role="tab" id="tabSpot" aria-selected="false">거리 순위</button>
+    </div>
+    <ol class="rlist" id="rlist"></ol>
+    <p class="note" id="rnote">승률은 월드컵에서 맞붙은 판 중 이긴 비율이에요. 판 수가 적은 곳은 순위가 크게 움직일 수 있어요.</p>
+    <div class="acts" style="margin-top:24px">
+      <button class="btn" id="rstart">월드컵 하러 가기</button>
+      <button class="btn ghost" id="toSubmit3">우리 동네 올리기</button>
+    </div>
+  </div>
+</section>
+
+<section id="invite">
+  <div class="hero">
+    <div class="mosaic one" aria-hidden="true"><img id="iimg" alt=""></div>
+    <div class="wrap">
+      <p class="kick">서울 황금 라인 월드컵</p>
+      <p class="iby" id="iby"></p>
+      <h1 id="iname"></h1>
+      <p class="sub" id="ione"></p>
+      <p class="meta" id="istat"></p>
+      <div class="btns">
+        <button class="btn" id="istart">이 골목이 나오는 월드컵 하기</button>
+        <button class="btn ghost" id="irank">전체 순위 보기</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -343,12 +415,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // 저장: API가 있으면 서버로, 없으면 이 기기(localStorage)에
 const send=async(kind,data)=>{
  const row={kind,...data,at:new Date().toISOString()};
- if(MOCK){await new Promise(r=>setTimeout(r,600));console.log('[mock send]',kind,{...row,photos:row.photos?row.photos.length+'장':undefined});return}
+ if(MOCK){await new Promise(r=>setTimeout(r,600));console.log('[mock send]',kind,{...row,photos:row.photos?row.photos.length+'장':undefined});return {ok:true,id:'mock1234'}}
  // 구글 Apps Script는 다른 사이트에서 오는 JSON 요청을 막아서, 글자(text/plain)로 보내요
- if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error('send failed');return}
+ if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error('send failed');return j}
  if(row.photos)row.photos=row.photos.length+'장';
  const k='spots_'+kind,a=JSON.parse(localStorage.getItem(k)||'[]');a.push(row);localStorage.setItem(k,JSON.stringify(a));
+ return {ok:true,id:'local'};
 };
+const getJSON=async(q,ms=6000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(API+q,{signal:c.signal}).then(r=>r.json())}finally{clearTimeout(t)}};
 if(!API||MOCK){$('mode1').hidden=false;$('mode3').hidden=false}
 
 // 승인된 제출 동네 불러오기 (실패하면 기본 16곳만으로 진행)
@@ -356,8 +430,7 @@ const loadCommunity=async()=>{
  let list=[];
  if(MOCK)list=[{id:'demo1',name:'(시험용) 망원동 포은로 끝 골목',dong:'마포구 망원동',one:'시험용 제출 후보예요.',photos:[],by:'@test'}];
  else if(API){
-  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);
-   const j=await fetch(API+'?list=spots',{signal:c.signal}).then(r=>r.json());clearTimeout(t);if(j&&j.ok&&Array.isArray(j.spots))list=j.spots}catch(e){}
+  try{const j=await getJSON('?list=spots',5000);if(j&&j.ok&&Array.isArray(j.spots))list=j.spots}catch(e){}
  }
  comIds=[];
  list.forEach(x=>{const id='u_'+String(x.id).replace(/[^\w-]/g,'');if(!x.name)return;
@@ -375,18 +448,57 @@ $('credits').innerHTML=curIds.map(k=>{const x=S[k];return '<li>'+esc(x.n)+' · '
 let order=[],picks=[];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 제출된 동네는 한 판에 최대 8곳까지 넣고, 나머지는 기본 후보로 채워요
-const pickBracket=()=>{const cm=shuffle(comIds).slice(0,8);return shuffle(cm.concat(shuffle(curIds).slice(0,16-cm.length)))};
+// force: 초대 링크로 들어온 골목은 대진에 꼭 넣어요
+const pickBracket=force=>{
+ const cm=shuffle(comIds.filter(k=>k!==force)).slice(0,force&&S[force].cm?7:8);
+ const cu=shuffle(curIds.filter(k=>k!==force));
+ const list=(force?[force]:[]).concat(cm);
+ return shuffle(list.concat(cu.slice(0,16-list.length)));
+};
 const state=()=>{
- let cur=order.slice(),next=[],m=0,p=0;const lost={};
+ let cur=order.slice(),next=[],m=0,p=0;const lost={},ms=[];
  while(cur.length>1){
   if(p===picks.length)return {cur,m,size:cur.length,lost};
-  const w=cur[2*m+picks[p]],l=cur[2*m+1-picks[p]];next.push(w);lost[l]=cur.length;p++;m++;
+  const w=cur[2*m+picks[p]],l=cur[2*m+1-picks[p]];next.push(w);lost[l]=cur.length;ms.push(w+'>'+l);p++;m++;
   if(2*m>=cur.length){cur=next;next=[];m=0}
  }
- return {winner:cur[0],lost};
+ return {winner:cur[0],lost,ms};
 };
 const RN={16:'16강',8:'8강',4:'4강',2:'결승'};
-const show=s=>{['intro','match','result','submit'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+const show=s=>{['intro','match','result','submit','rank','invite'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+
+// ── 순위: 서버가 세어 준 [이긴 판, 치른 판, 우승] 으로 승률을 계산해요
+let RK=null;
+const loadRank=async()=>{
+ if(MOCK){const st={};[...curIds,...comIds].forEach((k,i)=>{const g=8+((i*7)%13),w=Math.round(g*((i*37)%100)/100);st[k]=[w,g,i%3]});return RK={total:42,stats:st}}
+ if(!API)return RK={total:0,stats:{}};
+ try{const j=await getJSON('?list=rank');RK=j&&j.ok&&j.stats?{total:j.total||0,stats:j.stats}:{total:0,stats:{}}}catch(e){RK={total:0,stats:{}}}
+ return RK;
+};
+// 판 수가 적은 곳이 1위로 튀지 않게, 이긴 판+1 / 치른 판+2 로 점수를 매겨요
+const score=([w,g])=>(w+1)/(g+2);
+const pct=(w,g)=>g?Math.round(w/g*100):0;
+const spotRanks=()=>Object.keys(S).filter(k=>RK.stats[k]&&RK.stats[k][1]).map(k=>({k,w:RK.stats[k][0],g:RK.stats[k][1],c:RK.stats[k][2]})).sort((a,b)=>score([b.w,b.g])-score([a.w,a.g])||b.g-a.g);
+const gu=d=>(String(d).trim().split(/\s+/)[0]||'기타');
+const guRanks=()=>{const m={};spotRanks().forEach(r=>{const g=gu(S[r.k].d);(m[g]=m[g]||{g,w:0,n:0,c:0,spots:[]});m[g].w+=r.w;m[g].n+=r.g;m[g].c+=r.c;m[g].spots.push(S[r.k].n)});return Object.values(m).sort((a,b)=>score([b.w,b.n])-score([a.w,a.n])||b.n-a.n)};
+let rtab='gu',rback='intro';
+const renderRank=()=>{
+ $('tabGu').setAttribute('aria-selected',rtab==='gu');$('tabSpot').setAttribute('aria-selected',rtab==='spot');
+ const L=$('rlist');L.className='rlist'+(rtab==='gu'?' gu':'');
+ if(!RK){L.innerHTML='';return}
+ $('rsub').textContent=RK.total?'지금까지 월드컵 '+RK.total.toLocaleString()+'번의 결과예요.':'아직 집계된 결과가 없어요. 첫 월드컵을 해 주세요!';
+ if(rtab==='gu'){const g=guRanks();L.innerHTML=g.length?g.map((r,i)=>'<li><span class="no">'+(i+1)+'</span><div><b>'+esc(r.g)+'</b><small>승률 '+pct(r.w,r.n)+'% · 우승 '+r.c+'회 · '+esc(r.spots.slice(0,3).join(', '))+(r.spots.length>3?' 외 '+(r.spots.length-3)+'곳':'')+'</small><div class="meter"><i style="width:'+pct(r.w,r.n)+'%"></i></div></div></li>').join(''):'<li class="empty">아직 순위가 없어요</li>'}
+ else{const s=spotRanks();L.innerHTML=s.length?s.map((r,i)=>'<li><span class="no">'+(i+1)+'</span><img alt=""'+co(r.k)+' loading="lazy" src="'+src(r.k,330)+'" style="object-position:'+S[r.k].pos+'"><div><b>'+esc(S[r.k].n)+'</b><small>'+esc(S[r.k].d)+' · 승률 '+pct(r.w,r.g)+'% · 우승 '+r.c+'회'+(S[r.k].cm?' · '+esc(byLine(r.k)):'')+'</small><div class="meter"><i style="width:'+pct(r.w,r.g)+'%"></i></div></div></li>').join(''):'<li class="empty">아직 순위가 없어요</li>'}
+};
+const openRank=async from=>{rback=from;show('rank');if(!RK){$('rsub').textContent='순위를 불러오는 중…';$('rlist').innerHTML=''}await ready;await (RK?Promise.resolve():loadRank());renderRank()};
+$('toRank').addEventListener('click',e=>{e.preventDefault();openRank('intro')});
+$('toRank2').addEventListener('click',()=>{RK=null;openRank('result')});
+$('tabGu').addEventListener('click',()=>{rtab='gu';renderRank()});
+$('tabSpot').addEventListener('click',()=>{rtab='spot';renderRank()});
+$('rback').addEventListener('click',()=>show(rback));
+$('rstart').addEventListener('click',()=>$('start').click());
+// 한 곳의 현재 순위 문장
+const rankLine=k=>{if(!RK||!RK.stats[k]||!RK.stats[k][1])return '';const s=spotRanks(),i=s.findIndex(r=>r.k===k),st=RK.stats[k];return '전체 거리 순위 '+(i+1)+'위 · 승률 '+pct(st[0],st[1])+'% · 우승 '+st[2]+'회'};
 const byLine=k=>S[k].cm?'올린 사람 '+(S[k].by||'익명'):'';
 const card=k=>{const s=S[k];return '<button class="pick" data-k="'+k+'"><img alt=""'+co(k)+' src="'+src(k)+'" style="object-position:'+s.pos+'"><span class="txt"><b>'+esc(s.n)+'</b><span class="dong">'+esc(s.d)+'</span><p class="one">'+esc(s.one)+'</p>'+(s.cm?'<span class="by">'+esc(byLine(k))+'</span>':'')+'</span></button>'};
 const preload=k=>{const im=new Image();if(!isDrive(S[k]))im.crossOrigin='anonymous';im.src=src(k)};
@@ -409,7 +521,8 @@ $('duel').addEventListener('click',e=>{
  setTimeout(()=>{picks.push(j);draw();window.scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:320);
 });
 $('undo').addEventListener('click',()=>{if(picks.length&&!locked){picks.pop();draw()}});
-$('start').addEventListener('click',async()=>{const b=$('start');b.disabled=true;await Promise.race([ready,new Promise(r=>setTimeout(r,2500))]);b.disabled=false;order=pickBracket();picks=[];draw();show('match')});
+const begin=async(force,btn)=>{btn.disabled=true;await Promise.race([ready,new Promise(r=>setTimeout(r,2500))]);btn.disabled=false;order=pickBracket(S[force]?force:'');picks=[];draw();show('match');if(!RK)loadRank()};
+$('start').addEventListener('click',()=>begin('',$('start')));
 
 let W='';
 const finish=s=>{
@@ -423,7 +536,10 @@ const finish=s=>{
  $('path').innerHTML=[[W,'1위'],[runner,'2위'],...semis.map(k=>[k,'4강'])].map(([k,r])=>'<li><img alt=""'+co(k)+' src="'+src(k,330)+'" style="object-position:'+S[k].pos+'"><div><small>'+r+' · '+esc(S[k].d)+'</small><b>'+esc(S[k].n)+'</b></div></li>').join('');
  $('wmsg').textContent='';$('shint').textContent='인스타 스토리·카톡으로 바로 보낼 수 있어요';
  $('wait').querySelector('button[type=submit]').disabled=false;
- send('vote',{winner:x.n,runner:S[runner].n,semis:semis.map(k=>S[k].n)}).catch(()=>{});
+ send('vote',{winner:x.n,runner:S[runner].n,semis:semis.map(k=>S[k].n),m:s.ms.join(',')}).catch(()=>{});
+ const st=$('wstat');st.hidden=true;
+ const fill=()=>{const l=rankLine(W);if(l){st.innerHTML='<b>'+esc(x.n)+'</b>의 '+esc(l)+' (이번 결과 반영 전)';st.hidden=false}};
+ RK?fill():loadRank().then(fill);
  show('result');
 };
 $('again').addEventListener('click',()=>show('intro'));
@@ -439,9 +555,11 @@ $('wait').addEventListener('submit',async e=>{
 
 // ── 우리 동네 올리기
 let back='intro';
-const openSubmit=from=>{back=from;$('smsg').textContent='';show('submit')};
+const openSubmit=from=>{back=from;$('smsg').textContent='';$('sdone').hidden=true;show('submit')};
+let myLink='',myName='';
 $('toSubmit').addEventListener('click',()=>openSubmit('intro'));
 $('toSubmit2').addEventListener('click',()=>openSubmit('result'));
+$('toSubmit3').addEventListener('click',()=>openSubmit('rank'));
 $('sback').addEventListener('click',()=>show(back));
 let shots=[]; // [{b64, url}]
 // 사진을 가로세로 1600px 안으로 줄이고 JPEG로 바꿔요 (아이폰 사진도 가볍게)
@@ -471,11 +589,44 @@ $('spot').addEventListener('submit',async e=>{
  if(!shots.length){out.textContent='사진을 한 장 이상 골라 주세요.';return}
  const d=Object.fromEntries(new FormData(f));delete d.agree;
  btn.disabled=true;out.textContent='올리는 중… 사진이 있어서 몇 초 걸려요';
- try{await send('spots',{name:d.name.trim(),dong:d.dong.trim(),one:d.one.trim(),by:(d.by||'').trim(),website:d.website,photos:shots.map(s=>s.b64)});
-  out.textContent='올라갔어요! 확인을 거쳐 월드컵 후보로 올라가요. 고마워요.';f.reset();shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];drawThumbs()}
+ try{const j=await send('spots',{name:d.name.trim(),dong:d.dong.trim(),one:d.one.trim(),by:(d.by||'').trim(),website:d.website,photos:shots.map(s=>s.b64)});
+  out.textContent='올라갔어요! 확인을 거쳐 월드컵 후보로 올라가요. 고마워요.';f.reset();shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];drawThumbs();
+  if(j&&j.id){myLink=location.origin+location.pathname+'?s='+encodeURIComponent(j.id);myName=d.name.trim();$('slink').textContent=myLink;$('scmsg').textContent='';$('sdone').hidden=false;$('sdone').scrollIntoView({behavior:'smooth',block:'start'})}}
  catch(err){out.textContent='올리지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
  btn.disabled=false;
 });
+const copyText=async(t,el,okMsg)=>{try{await navigator.clipboard.writeText(t);el.textContent=okMsg}catch(e){el.textContent=t}};
+$('scopy').addEventListener('click',()=>copyText(myLink,$('scmsg'),'복사됐어요. 카톡이나 인스타에 붙여 넣어 보세요.'));
+$('sshare').addEventListener('click',async()=>{
+ const text='우리 동네 '+myName+'이(가) 서울 황금 라인 월드컵 후보에 올라가요! 투표해 줘 →';
+ if(navigator.share){try{await navigator.share({title:'서울 황금 라인 월드컵',text,url:myLink});$('scmsg').textContent='공유했어요!'}catch(e){if(e.name!=='AbortError')copyText(text+' '+myLink,$('scmsg'),'공유가 안 돼서 문구를 복사했어요.')}}
+ else copyText(text+' '+myLink,$('scmsg'),'공유 문구를 복사했어요. 카톡이나 인스타에 붙여 넣어 보세요.');
+});
+
+// ── 초대 링크 (?s=ID): 그 골목을 크게 보여 주고, 그 골목이 꼭 나오는 월드컵으로 시작해요
+const inviteId=new URLSearchParams(location.search).get('s');
+let IK='';
+if(inviteId){
+ $('intro').style.display='none';$('invite').style.display='block';
+ $('iname').textContent='불러오는 중…';
+ ready.then(async()=>{
+  const raw=String(inviteId).replace(/[^\w-]/g,'');
+  IK=S[raw]&&!S[raw].cm?raw:(S['u_'+raw]?'u_'+raw:'');
+  if(!IK){
+   $('iby').textContent='';$('iname').textContent='아직 확인 중인 골목이에요';
+   $('ione').textContent='올라온 골목은 확인을 거쳐 월드컵 후보가 돼요. 그동안 다른 골목들로 월드컵을 해 보세요!';
+   $('istart').textContent='월드컵 시작하기';$('iimg').src=src('yhhill');$('iimg').style.objectPosition=S.yhhill.pos;return;
+  }
+  const s=S[IK];
+  $('iby').textContent=s.cm?(s.by||'익명')+' 님이 추천한 골목':'이 페이지를 만든 사람이 추천한 골목';
+  $('iname').textContent=s.n;$('ione').textContent=s.d+' · '+s.one;
+  const im=$('iimg');im.style.objectPosition=s.pos;im.src=src(IK,1280);
+  document.title=s.n+' · 서울 황금 라인 월드컵';
+  await loadRank();$('istat').textContent=rankLine(IK)||'아직 순위가 없어요. 첫 표를 던져 주세요!';
+ });
+}
+$('istart').addEventListener('click',()=>begin(IK,$('istart')));
+$('irank').addEventListener('click',()=>openRank('invite'));
 
 // 결과 카드를 1080×1920 이미지로 그려요
 const loadImg=(u,cors)=>new Promise((ok,no)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=no;im.src=u});
@@ -484,8 +635,9 @@ const cardImage=async()=>{
  await document.fonts.ready;
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),F='"Pretendard Variable",Pretendard,system-ui,sans-serif',p=S[W];
  x.fillStyle='#16131a';x.fillRect(0,0,1080,1920);
- // 드라이브 사진은 그림판에 그릴 수 없어서 배경 없이 그려요
- if(!isDrive(p)){try{const im=await loadImg(src(W,1920),true);const sc=Math.max(1080/im.width,1920/im.height),dw=im.width*sc,dh=im.height*sc,pos=p.pos.split(' ').map(v=>parseFloat(v)/100);x.drawImage(im,(1080-dw)*pos[0],(1920-dh)*pos[1],dw,dh)}catch(e){}}
+ // 드라이브 사진은 그림판에 바로 그릴 수 없어서, 서버에서 사진 데이터를 받아 그려요
+ const bgUrl=async()=>{if(!isDrive(p))return src(W,1920);const j=await getJSON('?img='+encodeURIComponent(p.ph.slice(6)),10000);if(!j||!j.ok||!j.b64)throw 0;return 'data:image/jpeg;base64,'+j.b64};
+ {try{const im=await loadImg(await bgUrl(),!isDrive(p));const sc=Math.max(1080/im.width,1920/im.height),dw=im.width*sc,dh=im.height*sc,pos=p.pos.split(' ').map(v=>parseFloat(v)/100);x.drawImage(im,(1080-dw)*pos[0],(1920-dh)*pos[1],dw,dh)}catch(e){}}
  const g=x.createLinearGradient(0,0,0,1920);[[0,.78],[.26,.2],[.42,0],[.58,.35],[1,.92]].forEach(([o,a])=>g.addColorStop(o,'rgba(10,8,12,'+a+')'));x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.textBaseline='top';x.fillStyle='#fff';
  x.globalAlpha=.85;x.font='600 36px '+F;x.fillText('서울 황금 라인 월드컵',64,72);x.globalAlpha=1;
