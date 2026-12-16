@@ -123,6 +123,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 .credit summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .credit ol{padding-left:20px;margin:6px 0}
 .credit a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .mode{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:light-dark(#fff3d6,#3a2f12);color:light-dark(#6b4b00,#ffd98a);font-size:13px}
 </style>
 </head>
@@ -184,6 +185,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       <p class="lead">서울은 요즘 이런 라인에 좋은 집이 잘 안 나와요. 자리가 나거나 한 달 살기 같은 기회가 생기면 신청한 분께 먼저 알려 드릴게요.</p>
       <p class="mode" id="mode1" hidden>테스트 모드예요. 아직 서버가 연결되지 않아서 신청 내용이 이 기기에만 저장돼요.</p>
       <form id="wait">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>연락처 <small>이메일 또는 휴대폰 번호</small>
           <input type="text" name="contact" autocomplete="email" required placeholder="예: me@email.com">
         </label>
@@ -223,6 +225,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       <p class="lead">살아 봤거나 걸어 보고 반한 골목이 있다면 알려 주세요. 다음 월드컵 후보가 돼요.</p>
       <p class="mode" id="mode2" hidden>테스트 모드예요. 제보 내용이 이 기기에만 저장돼요.</p>
       <form id="tip">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>동네 <input type="text" name="dong" required placeholder="예: 마포구 연남동"></label>
         <label>골목이나 라인 이름 <small>정확한 번지나 집 주소는 적지 말아 주세요. 사는 분들이 있어요.</small>
           <input type="text" name="line" required placeholder="예: 경의선숲길 끝 언덕 주택가">
@@ -247,7 +250,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 <script>
 {
 // ── 신청·제보·투표를 보낼 주소. 비워 두면 이 기기에만 저장되는 테스트 모드예요.
-const API='';
+const API='https://script.google.com/macros/s/AKfycbwhHpAR5BWb0kDjweONq8dD0Ox-HpbNI69l_TzLoNhEtuHubUfG7C5xkF-WtbQxRqmjFw/exec';
 
 const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 // [이름, 동네, 한 줄 소개, 사진, 작가, 라이선스, 사진 위치]
@@ -279,7 +282,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // 저장: API가 있으면 서버로, 없으면 이 기기(localStorage)에
 const send=async(kind,data)=>{
  const row={kind,...data,at:new Date().toISOString()};
- if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)});if(!r.ok)throw new Error('send failed');return}
+ // 구글 Apps Script는 다른 사이트에서 오는 JSON 요청을 막아서, 글자(text/plain)로 보내요
+ if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error('send failed');return}
  const k='spots_'+kind,a=JSON.parse(localStorage.getItem(k)||'[]');a.push(row);localStorage.setItem(k,JSON.stringify(a));
 };
 if(!API){$('mode1').hidden=false;$('mode2').hidden=false}
@@ -340,7 +344,7 @@ const finish=s=>{
  $('path').innerHTML=[[W,'1위'],[runner,'2위'],...semis.map(k=>[k,'4강'])].map(([k,r])=>'<li><img alt="" src="'+src(k,330)+'" style="object-position:'+P[k][6]+'"><div><small>'+r+' · '+esc(P[k][1])+'</small><b>'+esc(P[k][0])+'</b></div></li>').join('');
  $('wmsg').textContent='';$('tmsg').textContent='';$('shint').textContent='인스타 스토리·카톡으로 바로 보낼 수 있어요';
  $('wait').querySelector('button[type=submit]').disabled=false;
- send('vote',{winner:W,runner,semis,order,picks}).catch(()=>{});
+ send('vote',{winner:x[0],runner:P[runner][0],semis:semis.map(k=>P[k][0])}).catch(()=>{});
  show('result');
 };
 $('again').addEventListener('click',()=>show('intro'));
