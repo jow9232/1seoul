@@ -376,7 +376,7 @@ const MOCK=new URLSearchParams(location.search).has('mock');
 
 const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 // 기본 후보: 사람이 사는 주택가만. [ID, 라인 이름, 동네, 한 줄 소개, 사진, 작가, 라이선스, 사진 위치]
-// 사진: own:파일 = 직접 찍은 사진(/photos), 그 밖은 위키미디어 경로.
+// 사진: own:파일 = 직접 찍은 사진(/photos), gongu:파일|저작물번호 = 공유마당 CC BY 사진(/photos에 저장), 그 밖은 위키미디어 경로.
 // ★ = 그 주택가를 찍은 사진이 아니라서 직접 찍은 사진으로 바꾸면 좋은 곳 (화면에는 ★가 안 나와요)
 const CUR=[
  ['yhhill','연희동 언덕 꼭대기 라인','서대문구 연희동','언덕 맨 위에 집들이 한 줄로 늘어선 라인. 서울이라고 믿기 힘든 전망이 창밖에 펼쳐져요.','own:yeonhui-view.jpg','','','40% 60%'],
@@ -387,7 +387,8 @@ const CUR=[
  ['wonseo','원서동 창덕궁 담장 아래','종로구 원서동','궁궐 돌담을 따라 낮은 집들이 이어지는 조용한 동네. 담장 너머로 궁궐 숲이 보여요.','4/43/Korea-Seoul-Changdeokgung-Wall_in_detail-01.jpg','momo','CC BY 2.0','50% 50%'],
  ['naksan','낙산 성곽 아래 언덕 주택가','종로구 이화동','성곽 바로 아래 언덕에 낮은 집들이 모여 있어요. 집 앞 성곽길이 저녁 산책로가 돼요.','b/b2/Naksan_Park_2.jpg','Choism97','CC BY-SA 4.0','50% 55%'],
  ['huam','후암동 남산 아래 언덕','용산구 후암동','남산 아래 언덕에 오래된 주택과 옥상이 층층이 겹친 동네. 옥상에 올라가면 남산이 코앞이에요.','0/0f/Huam-Dong%2C_Seoul%2C_South_Korea.jpg','Doug Sun Beams','CC BY 2.0','50% 50%'],
- ['seongbuk','성북동 언덕 주택가','성북구 성북동','★ 큰 나무와 오래된 담장이 이어지는 언덕 주택가. 길상사까지 걸어서 산책할 수 있어요.','a/a8/%EA%B8%B8%EC%83%81%EC%82%AC%28%E5%90%89%E7%A5%A5%E5%AF%BA%2C_Gilsangsa_Temple%29_091122_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ ['buam','부암동 북한산 자락 주택가','종로구 부암동','산자락을 따라 집들이 층층이 올라가요. 창밖으로 북한산 봉우리가 보이고, 백사실 계곡까지 걸어서 가요.','gongu:gongu-buam.jpg|11074261','도완영','CC BY','50% 55%'],
+ ['seongbuk','성북동 언덕 주택가','성북구 성북동','돌담과 소나무 정원이 이어지는 언덕 주택가. 길상사까지 걸어서 산책할 수 있어요.','gongu:gongu-seongbuk.jpg|11135983','이휴재','CC BY','50% 50%'],
  ['pyeong','평창동 북한산 자락','종로구 평창동','북한산을 마주 보는 언덕 주택가. 동네 곳곳에 작은 미술관이 숨어 있어요.','2/29/KOCIS_Korea_Pyeongchang_dong_Snow_01_%2811580332465%29.jpg','Korea.net / KOCIS','CC BY-SA 2.0','50% 50%'],
  ['forest','서울숲 옆 주택가','성동구 성수동1가','공원 숲을 앞마당처럼 쓰는 주택가. 아침마다 서울숲을 한 바퀴 돌 수 있어요.','8/84/Seoul_Forest_in_May_2022_%281%29.jpg','CHO woohyuck','CC BY-SA 4.0','50% 60%'],
  ['mangwon','망원동 한강 가까운 주택가','마포구 망원동','★ 낮은 주택 사이 골목을 따라 걸으면 한강공원이 나와요. 시장도 가까워요.','0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','50% 50%'],
@@ -403,6 +404,7 @@ let comIds=[];
 const isDrive=s=>s.ph.startsWith('drive:');
 const src=(k,w=1280)=>{const s=S[k],f=s.ph;
  if(f.startsWith('own:'))return '../photos/'+f.slice(4);
+ if(f.startsWith('gongu:'))return '../photos/'+f.slice(6).split('|')[0];
  if(isDrive(s))return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(f.slice(6))+'&sz=w'+w;
  return WM+f+'/'+w+'px-'+f.split('/').pop()};
 // 드라이브 사진은 다른 사이트에서 그림판(canvas)으로 읽을 수 없어서 crossorigin을 붙이지 않아요
@@ -440,7 +442,7 @@ const ready=loadCommunity().then(()=>{$('nPicks').textContent=(bracketSize()-1)+
 $('mosaic').innerHTML=curIds.map(k=>'<img alt="" loading="lazy" src="'+src(k,500)+'" style="object-position:'+S[k].pos+'">').join('');
 [...$('mosaic').children].forEach(im=>{const ok=()=>im.classList.add('ok');im.complete&&im.naturalWidth?ok():im.addEventListener('load',ok,{once:true})});
 
-$('credits').innerHTML=curIds.map(k=>{const x=S[k];return '<li>'+esc(x.n)+' · '+(x.ph.startsWith('own:')?'직접 찍은 사진':'<a href="https://commons.wikimedia.org/wiki/File:'+x.ph.split('/').pop()+'" target="_blank" rel="noopener">'+esc(x.au)+'</a>, <a href="'+LIC[x.li]+'" target="_blank" rel="noopener">'+x.li+'</a>')+'</li>'}).join('');
+$('credits').innerHTML=curIds.map(k=>{const x=S[k];return '<li>'+esc(x.n)+' · '+(x.ph.startsWith('own:')?'직접 찍은 사진':x.ph.startsWith('gongu:')?'<a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200018&wrtSn='+x.ph.split('|')[1]+'" target="_blank" rel="noopener">'+esc(x.au)+'</a>, CC BY (공유마당)':'<a href="https://commons.wikimedia.org/wiki/File:'+x.ph.split('/').pop()+'" target="_blank" rel="noopener">'+esc(x.au)+'</a>, <a href="'+LIC[x.li]+'" target="_blank" rel="noopener">'+x.li+'</a>')+'</li>'}).join('');
 
 // 대진: 섞은 순서 + 고른 기록(0/1)만으로 현재 상태를 다시 계산해요. 그래서 되돌리기가 쉬워요.
 let order=[],picks=[];
