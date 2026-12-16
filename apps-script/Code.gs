@@ -1,56 +1,117 @@
-// 서울 황금 라인 월드컵 → 구글 시트 기록용 Apps Script
-// 구글 시트의 [확장 프로그램 → Apps Script]에 이 내용을 그대로 붙여 넣고,
-// [배포 → 새 배포 → 웹 앱]으로 배포해요. (실행: 나 / 액세스: 모든 사용자)
+// 서울 황금 라인 월드컵 → 구글 시트·드라이브 기록용 Apps Script
+// 구글 시트의 [확장 프로그램 → Apps Script]에 이 내용을 그대로 붙여 넣고 저장한 뒤,
+// [배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포]로 다시 배포해요. (주소는 그대로예요)
+// 처음 배포할 때는 [배포 → 새 배포 → 웹 앱] (실행: 나 / 액세스: 모든 사용자)
 
 // 탭 이름과 첫 줄 제목. 탭이 없으면 처음 기록할 때 자동으로 만들어요.
 const SHEETS = {
-  wait: ['신청 시각', '라인 이름', '연락처', '원하는 형태', '이사 시기'],
-  tip:  ['제보 시각', '동네', '골목·라인', '좋은 이유'],
-  vote: ['투표 시각', '1위', '2위', '4강']
+  wait:  ['신청 시각', '라인 이름', '연락처', '원하는 형태', '이사 시기'],
+  tip:   ['제보 시각', '동네', '골목·라인', '좋은 이유'],
+  vote:  ['투표 시각', '1위', '2위', '4강'],
+  // 동네 제출: '승인' 칸에 체크하면 월드컵 후보로 공개돼요.
+  spots: ['제출 시각', '승인', 'ID', '라인 이름', '동네', '한 줄 매력', '사진 파일 ID', '올린 사람', '사진 공개됨']
 };
+const PHOTO_FOLDER = '황금 라인 제출 사진';
+const MAX_PHOTOS = 3;
+const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // 사진 한 장당 base64 글자 수 상한 (약 3MB)
 
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    if (d.website) return reply(true);          // 봇이 숨은 칸을 채우면 조용히 무시
-    const cols = SHEETS[d.kind];
-    if (!cols) return reply(false);
+    if (d.website) return reply({ ok: true });   // 봇이 숨은 칸을 채우면 조용히 무시
+    if (!SHEETS[d.kind]) return reply({ ok: false });
 
-    const clean = v => String(v == null ? '' : v)
-      .slice(0, 500)                              // 너무 긴 글은 자름
-      .replace(/^[=+\-@]/, "'$&");                // 수식으로 실행되지 않게 막음
+    if (d.kind === 'spot' || d.kind === 'spots') return saveSpot(d);
 
     let row;
     if (d.kind === 'wait') row = [d.spotName, d.contact, d.type, d.when];
     else if (d.kind === 'tip') row = [d.dong, d.line, d.why];
     else row = [d.winner, d.runner, [].concat(d.semis || []).join(', ')];
-
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let sh = ss.getSheetByName(d.kind);
-      if (!sh) {
-        sh = ss.insertSheet(d.kind);
-        sh.appendRow(cols);
-        sh.setFrozenRows(1);
-      }
-      sh.appendRow([new Date()].concat(row.map(clean)));
-    } finally {
-      lock.releaseLock();
-    }
-    return reply(true);
+    append(d.kind, [new Date()].concat(row.map(v => clean(v))));
+    return reply({ ok: true });
   } catch (err) {
-    return reply(false);
+    return reply({ ok: false });
   }
 }
 
-// 주소를 브라우저로 열었을 때 연결 확인용
-function doGet() {
-  return reply(true);
+// 동네 제출: 사진은 드라이브 폴더에 비공개로 저장하고, 시트에 한 줄 기록해요.
+function saveSpot(d) {
+  const photos = [].concat(d.photos || []).slice(0, MAX_PHOTOS);
+  if (!d.name || !d.dong || !d.one || !photos.length) return reply({ ok: false });
+  if (photos.some(p => typeof p !== 'string' || p.length > MAX_PHOTO_CHARS)) return reply({ ok: false });
+
+  const id = Utilities.getUuid().slice(0, 8);
+  const folder = photoFolder();
+  const ids = photos.map((b64, i) => {
+    const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', id + '-' + (i + 1) + '.jpg');
+    return folder.createFile(blob).getId();
+  });
+  append('spots', [new Date(), false, id, clean(d.name, 40), clean(d.dong, 40), clean(d.one, 120), ids.join(','), clean(d.by, 40), '']);
+  return reply({ ok: true, id: id });
 }
 
-function reply(ok) {
-  return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
-    .setMimeType(ContentService.MimeType.JSON);
+function photoFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const saved = props.getProperty('folderId');
+  if (saved) {
+    try { return DriveApp.getFolderById(saved); } catch (e) {}
+  }
+  const folder = DriveApp.createFolder(PHOTO_FOLDER);
+  props.setProperty('folderId', folder.getId());
+  return folder;
+}
+
+// ?list=spots → 승인된 제출만 돌려줘요. 승인된 사진은 이때 '링크가 있는 사람 보기'로 공개해요.
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.list !== 'spots') return reply({ ok: true });
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('spots');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('spots');
+  const out = [];
+  if (sh && sh.getLastRow() > 1) {
+    const rows = sh.getRange(2, 1, sh.getLastRow() - 1, SHEETS.spots.length).getValues();
+    rows.forEach((r, i) => {
+      if (r[1] !== true) return;
+      const ids = String(r[6]).split(',').filter(Boolean);
+      if (!r[8]) {
+        ids.forEach(fid => {
+          try { DriveApp.getFileById(fid).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+        });
+        sh.getRange(i + 2, 9).setValue('예');
+      }
+      out.push({ id: String(r[2]), name: String(r[3]), dong: String(r[4]), one: String(r[5]), photos: ids, by: String(r[7]) });
+    });
+  }
+  const json = JSON.stringify({ ok: true, spots: out });
+  cache.put('spots', json, 120); // 2분 동안은 저장해 둔 목록을 바로 돌려줘요
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function append(kind, row) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(kind);
+    if (!sh) {
+      sh = ss.insertSheet(kind);
+      sh.appendRow(SHEETS[kind]);
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow(row);
+    if (kind === 'spots') sh.getRange(sh.getLastRow(), 2).insertCheckboxes();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 너무 긴 글은 자르고, 수식으로 실행되지 않게 막아요.
+function clean(v, max) {
+  return String(v == null ? '' : v).slice(0, max || 500).replace(/^[=+\-@]/, "'$&");
+}
+
+function reply(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
