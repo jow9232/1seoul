@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울 황금 라인 월드컵</title>
+<meta name="description" content="서울의 예쁜 골목 16곳이 맞붙어요. 내가 진짜 살고 싶은 라인은 어디?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://1seoul.vercel.app/spots/">
+<meta property="og:site_name" content="나랑 맞는 서울 동네는?">
+<meta property="og:title" content="서울 황금 라인 월드컵">
+<meta property="og:description" content="서울의 예쁜 골목 16곳이 맞붙어요. 내가 진짜 살고 싶은 라인은 어디?">
+<meta property="og:image" content="https://1seoul.vercel.app/spots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="서울 황금 라인 월드컵. 연희동 언덕 꼭대기 라인과 서촌 누하동 한옥 골목이 맞붙은 모습">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1117);--ink:light-dark(#1d1420,#f6eee8);--soft:light-dark(#6b5a63,#bfaeb5);--band:light-dark(#ff5b37,#ff6b4a);--card:light-dark(#f6f4f2,#221c20);--line:light-dark(#e8e3df,#3a3036);--acc:light-dark(#2f4fe0,#8ea2ff)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--band);color:#fff;font-weight:700;font-size:17px}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+section{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 시작 화면 */
+#intro{display:block;background:#0e0c10;color:#fff}
+.hero{position:relative;min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.mosaic{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px}
+.mosaic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.mosaic img.ok{opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,16,.35) 0%,rgba(14,12,16,.55) 40%,rgba(14,12,16,.96) 78%)}
+.hero .wrap{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.kick{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:var(--band);font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(40px,11vw,68px)}
+.hero .sub{margin:16px 0 28px;font-size:18px;color:#e9e1e4}
+.hero .meta{margin:12px 0 0;font-size:14px;color:#bfaeb5}
+.hero a{color:#fff}
+
+/* 대결 화면 */
+#match{min-height:100svh;padding-bottom:24px}
+.mhead{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.round{font-weight:800;font-size:20px}
+.round small{font-weight:600;color:var(--soft);font-size:15px;margin-left:6px}
+#undo{background:none;border:0;color:var(--soft);min-height:44px;padding:0}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--band);transition:width .3s}
+.ask{margin:10px 0 14px;font-size:15px;color:var(--soft)}
+.duel{position:relative;display:grid;gap:12px}
+@media (min-width:720px){.duel{grid-template-columns:1fr 1fr}}
+.pick{position:relative;display:block;width:100%;height:min(40svh,420px);min-height:240px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#222;text-align:left;color:#fff;transition:transform .2s,opacity .2s}
+@media (min-width:720px){.pick{height:min(70svh,560px)}}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82) 100%)}
+.pick .txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px 20px}
+.pick b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.pick .dong{font-size:14px;color:#e2d8dc}
+.pick .one{margin:6px 0 0;font-size:15px;line-height:1.45;color:#fff}
+.pick:hover{transform:translateY(-2px)}
+.pick.win{transform:scale(1.02);box-shadow:0 0 0 4px var(--band)}
+.pick.lose{opacity:.25;transform:scale(.97)}
+.vs{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+
+/* 결과 화면 */
+#result{padding-bottom:60px}
+.stage{background:#0e0c10;padding:28px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.card{position:relative;width:min(100%,380px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;color:#fff;background:#16131a}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,12,.78) 0%,rgba(10,8,12,.2) 26%,rgba(10,8,12,0) 42%,rgba(10,8,12,.35) 58%,rgba(10,8,12,.92) 100%)}
+.card .top,.card .bot{position:absolute;left:0;right:0;z-index:1;padding:22px}
+.card .top{top:0}.card .bot{bottom:0}
+.card .brand{margin:0;font-size:13px;font-weight:600;opacity:.85}
+.card .lab{margin:10px 0 4px;font-size:14px;font-weight:600;color:var(--band)}
+.card h2{font-size:34px}
+.card .dong{margin:6px 0 0;font-size:15px;opacity:.9}
+.card .one{margin:0 0 12px;font-size:16px;line-height:1.5}
+.card .runner{margin:0;font-size:13px;opacity:.8}
+.card .foot{margin:10px 0 0;font-size:12px;opacity:.6}
+.sacts{display:flex;gap:10px;width:min(100%,380px)}
+.sacts .btn{flex:1;padding:0 12px}
+.sacts .ghost{border-color:#4a3f45;color:#fff}
+.hint{margin:0;font-size:14px;color:#bfaeb5;text-align:center}
+.body{padding-top:32px}
+.body h3{font-size:24px;margin:0 0 8px}
+.lead{margin:0 0 18px;color:var(--soft)}
+.box{border:2px solid var(--line);border-radius:20px;padding:22px;background:var(--card);margin-bottom:36px}
+.box.hot{border-color:var(--band)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;cursor:pointer}
+.chips input:checked+span{border-color:var(--band);background:var(--band);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--band)}
+.msg{margin:0;font-weight:600;color:var(--band)}
+.note{margin:0;font-size:13px;color:var(--soft)}
+.path{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:10px}
+.path li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card)}
+.path img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+.path small{display:block;color:var(--soft);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.credit{font-size:13px;color:var(--soft)}
+.credit summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.credit ol{padding-left:20px;margin:6px 0}
+.credit a{color:inherit}
+.mode{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:light-dark(#fff3d6,#3a2f12);color:light-dark(#6b4b00,#ffd98a);font-size:13px}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <div class="hero">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kick">서울 황금 라인 월드컵</p>
+      <h1>살고 싶은<br>서울 골목은?</h1>
+      <p class="sub">서울에서 손꼽히게 예쁜 골목 16곳이 맞붙어요. 둘 중 더 살고 싶은 곳을 골라 주세요.</p>
+      <button class="btn" id="start">월드컵 시작하기</button>
+      <p class="meta">15번 고르면 끝 · 약 1분 · <a href="../">나랑 맞는 서울 동네 테스트</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="match">
+  <div class="wrap">
+    <div class="mhead">
+      <div class="mrow">
+        <p class="round" id="round"></p>
+        <button id="undo">← 되돌리기</button>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+    </div>
+    <p class="ask">둘 중 어디에 살고 싶어요?</p>
+    <div class="duel" id="duel"></div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="stage">
+    <div class="card" id="card">
+      <img id="cimg" alt="">
+      <div class="top">
+        <p class="brand">서울 황금 라인 월드컵</p>
+        <p class="lab">내가 살고 싶은 라인 1위</p>
+        <h2 id="cname"></h2>
+        <p class="dong" id="cdong"></p>
+      </div>
+      <div class="bot">
+        <p class="one" id="cone"></p>
+        <p class="runner" id="crun"></p>
+        <p class="foot">1seoul.vercel.app/spots</p>
+      </div>
+    </div>
+    <div class="sacts">
+      <button class="btn" id="simg">공유하기</button>
+      <button class="btn ghost" id="ssave">이미지 저장</button>
+    </div>
+    <p class="hint" id="shint" aria-live="polite">인스타 스토리·카톡으로 바로 보낼 수 있어요</p>
+  </div>
+
+  <div class="wrap body">
+    <div class="box hot">
+      <h3 id="wtitle"></h3>
+      <p class="lead">서울은 요즘 이런 라인에 좋은 집이 잘 안 나와요. 자리가 나거나 한 달 살기 같은 기회가 생기면 신청한 분께 먼저 알려 드릴게요.</p>
+      <p class="mode" id="mode1" hidden>테스트 모드예요. 아직 서버가 연결되지 않아서 신청 내용이 이 기기에만 저장돼요.</p>
+      <form id="wait">
+        <label>연락처 <small>이메일 또는 휴대폰 번호</small>
+          <input type="text" name="contact" autocomplete="email" required placeholder="예: me@email.com">
+        </label>
+        <fieldset>
+          <legend>원하는 형태</legend>
+          <div class="chips">
+            <label><input type="radio" name="type" value="전세" required><span>전세</span></label>
+            <label><input type="radio" name="type" value="월세"><span>월세</span></label>
+            <label><input type="radio" name="type" value="한 달 살기"><span>한 달 살기</span></label>
+            <label><input type="radio" name="type" value="아직 모름"><span>아직 모름</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>언제쯤 이사하고 싶어요?</legend>
+          <div class="chips">
+            <label><input type="radio" name="when" value="3개월 안" required><span>3개월 안</span></label>
+            <label><input type="radio" name="when" value="6개월 안"><span>6개월 안</span></label>
+            <label><input type="radio" name="when" value="1년 안"><span>1년 안</span></label>
+            <label><input type="radio" name="when" value="일단 관심"><span>일단 관심만</span></label>
+          </div>
+        </fieldset>
+        <label class="agree"><input type="checkbox" name="agree" required>
+          <span>개인정보 수집에 동의해요. 수집 항목: 연락처, 원하는 형태와 시기 · 목적: 이 라인의 집과 소식 알림 · 보관: 신청을 취소하거나 서비스가 끝나면 바로 삭제</span>
+        </label>
+        <button class="btn" type="submit">자리 나면 알려 주세요</button>
+        <p class="msg" id="wmsg" aria-live="polite"></p>
+        <p class="note">아직 직접 중개는 하지 않아요. 집을 소개할 때는 그 동네 공인중개사와 함께해요.</p>
+      </form>
+    </div>
+
+    <h3>내가 고른 길</h3>
+    <p class="lead">마지막까지 남은 라인들이에요.</p>
+    <ol class="path" id="path"></ol>
+
+    <div class="box">
+      <h3>내가 아는 황금 라인 제보하기</h3>
+      <p class="lead">살아 봤거나 걸어 보고 반한 골목이 있다면 알려 주세요. 다음 월드컵 후보가 돼요.</p>
+      <p class="mode" id="mode2" hidden>테스트 모드예요. 제보 내용이 이 기기에만 저장돼요.</p>
+      <form id="tip">
+        <label>동네 <input type="text" name="dong" required placeholder="예: 마포구 연남동"></label>
+        <label>골목이나 라인 이름 <small>정확한 번지나 집 주소는 적지 말아 주세요. 사는 분들이 있어요.</small>
+          <input type="text" name="line" required placeholder="예: 경의선숲길 끝 언덕 주택가">
+        </label>
+        <label>왜 좋아요? <textarea name="why" required placeholder="예: 해 질 녘에 골목 끝에서 남산이 보여요"></textarea></label>
+        <button class="btn ghost" type="submit">제보하기</button>
+        <p class="msg" id="tmsg" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="acts">
+      <button class="btn" id="again">다시 하기</button>
+      <a class="btn ghost" href="../" style="text-decoration:none">나랑 맞는 동네 테스트</a>
+    </div>
+
+    <details class="credit"><summary>사진 출처</summary><ol id="credits"></ol>
+      <p>연희동 사진은 이 페이지를 만든 사람이 직접 찍었고, 나머지는 위키미디어 공용의 자유 이용 사진이에요. 화면에 맞게 잘라서 사용했어요.</p>
+    </details>
+  </div>
+</section>
+
+<script>
+{
+// ── 신청·제보·투표를 보낼 주소. 비워 두면 이 기기에만 저장되는 테스트 모드예요.
+const API='';
+
+const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+// [이름, 동네, 한 줄 소개, 사진, 작가, 라이선스, 사진 위치]
+const P={
+ yhhill:['연희동 언덕 꼭대기 라인','서대문구 연희동','서울이라고 믿기 힘든 언덕 꼭대기 집들. 창밖으로 동네가 통째로 내려다보여요.','photos/yeonhui-view.jpg','','','40% 60%'],
+ hjstream:['홍제천 물길 라인','서대문구 연희동','홍제천을 따라 걷다 보면 인공폭포가 나오는, 산책길을 끼고 사는 동네예요.','photos/yeonhui-waterfall.jpg','','','50% 40%'],
+ seochon:['서촌 누하동 한옥 골목','종로구 누하동','인왕산을 등지고 한옥과 작은 가게가 이어지는 골목이에요.','2/25/Seochon_Village%2C_Nuha-dong.jpg','안영관 (An Yeonggwan)','KOGL Type 1','50% 50%'],
+ bukchon:['북촌 한옥 언덕길','종로구 가회동','기와지붕 너머로 도심이 내려다보이는 언덕 골목이에요.','f/f9/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ ikseon:['익선동 한옥 골목','종로구 익선동','좁은 한옥 골목 사이로 작은 가게가 빼곡히 들어선 동네예요.','1/1a/Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_10.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ wonseo:['원서동 창덕궁 담장길','종로구 원서동','궁궐 담장을 따라 걷는 한적한 길. 관광객 사이에서도 조용해요.','4/43/Korea-Seoul-Changdeokgung-Wall_in_detail-01.jpg','momo','CC BY 2.0','50% 50%'],
+ naksan:['낙산 성곽 아래 라인','종로구 이화동','성곽길을 따라 걸으면 서울 야경이 펼쳐지는 언덕 동네예요.','4/43/Naksan_Park%2C_Seoul%2C_South_Korea_10.jpg','한국의 멋','CC0','50% 50%'],
+ haebang:['해방촌 언덕 라인','용산구 용산동2가','남산 아래 가파른 언덕. 루프탑 너머로 도심이 한눈에 들어와요.','0/0e/Haebangchon_%2855192248983%29.jpg','이정우 / 문화체육관광부','CC BY-SA 4.0','50% 50%'],
+ seongbuk:['성북동 길상사 길','성북구 성북동','도심 가까이에서 산사의 고요함을 누리는 언덕 주택가예요.','a/a8/%EA%B8%B8%EC%83%81%EC%82%AC%28%E5%90%89%E7%A5%A5%E5%AF%BA%2C_Gilsangsa_Temple%29_091122_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ pyeong:['평창동 북한산 자락','종로구 평창동','북한산을 앞마당처럼 둔 고요한 주택가예요.','2/29/KOCIS_Korea_Pyeongchang_dong_Snow_01_%2811580332465%29.jpg','Korea.net / KOCIS','CC BY-SA 2.0','50% 50%'],
+ mangwon:['망원 한강 라인','마포구 망원동','시장에서 장 보고 저녁엔 한강공원까지 걸어가는 생활이에요.','0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','50% 50%'],
+ mullae:['문래동 골목 라인','영등포구 문래동','철공소 골목 사이로 작은 가게 불빛이 켜지는 정겨운 동네예요. 문래초등학교 앞 거리도 예뻐요.','a/a4/Mullae_202303_%2852930483532%29.jpg','lazy fri13th','CC BY 2.0','50% 60%'],
+ seongsu:['성수 붉은 벽돌 골목','성동구 성수동','공장을 고친 붉은 벽돌 가게들이 줄지어 선 길이에요.','2/26/Brick_storefront_in_Seongsu-dong.jpg','CartoonChess','CC BY-SA 4.0','50% 50%'],
+ forest:['서울숲 옆 라인','성동구 성수동','커다란 공원 숲을 앞마당처럼 쓰는 동네예요.','f/f2/Q24058_Seoul-forest_A01.JPG','분당선M','CC BY-SA 3.0','50% 50%'],
+ hannam:['한남동 갤러리 언덕','용산구 한남동','갤러리와 편집숍이 언덕을 따라 이어지는 동네예요.','2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg','Korea.net / KOCIS','CC BY-SA 2.0','50% 50%'],
+ gongneung:['공릉 경춘선숲길 라인','노원구 공릉동','옛 기찻길을 공원으로 바꾼 숲길 옆, 물가 착한 동네예요.','e/e0/20180106_Korail_Hwarangdae_Stn.-2.jpg','Sim1992','CC BY-SA 4.0','50% 50%']
+};
+const LIC={'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','KOGL Type 1':'https://www.kogl.or.kr/info/licenseType1.do','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'};
+const own=f=>f.startsWith('photos/');
+const src=(k,w=1280)=>{const f=P[k][3];return own(f)?'../'+f:WM+f+'/'+w+'px-'+f.split('/').pop()};
+const keys=Object.keys(P);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 저장: API가 있으면 서버로, 없으면 이 기기(localStorage)에
+const send=async(kind,data)=>{
+ const row={kind,...data,at:new Date().toISOString()};
+ if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)});if(!r.ok)throw new Error('send failed');return}
+ const k='spots_'+kind,a=JSON.parse(localStorage.getItem(k)||'[]');a.push(row);localStorage.setItem(k,JSON.stringify(a));
+};
+if(!API){$('mode1').hidden=false;$('mode2').hidden=false}
+
+// 시작 화면 사진 모자이크
+$('mosaic').innerHTML=keys.map(k=>'<img alt="" loading="lazy" src="'+src(k,500)+'" style="object-position:'+P[k][6]+'">').join('');
+[...$('mosaic').children].forEach(im=>{const ok=()=>im.classList.add('ok');im.complete&&im.naturalWidth?ok():im.addEventListener('load',ok,{once:true})});
+
+$('credits').innerHTML=keys.map(k=>{const x=P[k];return '<li>'+esc(x[0])+' · '+(own(x[3])?'직접 찍은 사진':'<a href="https://commons.wikimedia.org/wiki/File:'+x[3].split('/').pop()+'" target="_blank" rel="noopener">'+esc(x[4])+'</a>, <a href="'+LIC[x[5]]+'" target="_blank" rel="noopener">'+x[5]+'</a>')+'</li>'}).join('');
+
+// 대진: 섞은 순서 + 고른 기록(0/1)만으로 현재 상태를 다시 계산해요. 그래서 되돌리기가 쉬워요.
+let order=[],picks=[];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const state=()=>{
+ let cur=order.slice(),next=[],m=0,p=0;const lost={};
+ while(cur.length>1){
+  if(p===picks.length)return {cur,m,size:cur.length,lost};
+  const w=cur[2*m+picks[p]],l=cur[2*m+1-picks[p]];next.push(w);lost[l]=cur.length;p++;m++;
+  if(2*m>=cur.length){cur=next;next=[];m=0}
+ }
+ return {winner:cur[0],lost};
+};
+const RN={16:'16강',8:'8강',4:'4강',2:'결승'};
+const show=s=>{['intro','match','result'].forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+const card=k=>'<button class="pick" data-k="'+k+'"><img alt="" crossorigin="anonymous" src="'+src(k)+'" style="object-position:'+P[k][6]+'"><span class="txt"><b>'+esc(P[k][0])+'</b><span class="dong">'+esc(P[k][1])+'</span><p class="one">'+esc(P[k][2])+'</p></span></button>';
+const preload=k=>{const im=new Image();im.crossOrigin='anonymous';im.src=src(k)};
+let locked=false;
+const draw=()=>{
+ const s=state();
+ if(s.winner){finish(s);return}
+ const a=s.cur[2*s.m],b=s.cur[2*s.m+1];
+ $('round').innerHTML=RN[s.size]+(s.size>2?'<small>'+(s.m+1)+' / '+s.size/2+'</small>':'');
+ $('prog').style.width=(picks.length/15*100)+'%';
+ $('duel').innerHTML=card(a)+'<span class="vs">VS</span>'+card(b);
+ $('undo').style.visibility=picks.length?'visible':'hidden';
+ // 다음 판 사진 미리 받아 두기
+ const n=s.cur[2*s.m+2],n2=s.cur[2*s.m+3];if(n)preload(n);if(n2)preload(n2);
+ locked=false;
+};
+$('duel').addEventListener('click',e=>{
+ const b=e.target.closest('.pick');if(!b||locked)return;locked=true;
+ const btns=[...$('duel').querySelectorAll('.pick')],j=btns.indexOf(b);
+ btns.forEach((x,i)=>x.classList.add(i===j?'win':'lose'));
+ setTimeout(()=>{picks.push(j);draw();window.scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:320);
+});
+$('undo').addEventListener('click',()=>{if(picks.length&&!locked){picks.pop();draw()}});
+$('start').addEventListener('click',()=>{order=shuffle(keys);picks=[];draw();show('match')});
+
+let W='';
+const finish=s=>{
+ W=s.winner;const x=P[W];
+ const runner=Object.keys(s.lost).find(k=>s.lost[k]===2);
+ const semis=Object.keys(s.lost).filter(k=>s.lost[k]===4);
+ const ci=$('cimg');ci.crossOrigin='anonymous';ci.style.objectPosition=x[6];ci.src=src(W);
+ $('cname').textContent=x[0];$('cdong').textContent=x[1];$('cone').textContent=x[2];
+ $('crun').textContent='결승에서 이긴 상대: '+P[runner][0];
+ $('wtitle').textContent=x[0]+'에 살고 싶다면';
+ $('path').innerHTML=[[W,'1위'],[runner,'2위'],...semis.map(k=>[k,'4강'])].map(([k,r])=>'<li><img alt="" src="'+src(k,330)+'" style="object-position:'+P[k][6]+'"><div><small>'+r+' · '+esc(P[k][1])+'</small><b>'+esc(P[k][0])+'</b></div></li>').join('');
+ $('wmsg').textContent='';$('tmsg').textContent='';$('shint').textContent='인스타 스토리·카톡으로 바로 보낼 수 있어요';
+ $('wait').querySelector('button[type=submit]').disabled=false;
+ send('vote',{winner:W,runner,semis,order,picks}).catch(()=>{});
+ show('result');
+};
+$('again').addEventListener('click',()=>show('intro'));
+
+// 신청·제보
+const formSend=(id,kind,msg,extra)=>$(id).addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),out=$(msg);
+ const data=Object.fromEntries(new FormData(f));delete data.agree;
+ btn.disabled=true;out.textContent='보내는 중…';
+ try{await send(kind,{...data,...extra()});out.textContent=kind==='wait'?'신청됐어요! 이 라인에 자리가 나면 먼저 알려 드릴게요.':'고마워요! 다음 월드컵 후보로 살펴볼게요.';f.reset();if(kind==='tip')btn.disabled=false}
+ catch(err){out.textContent='보내지 못했어요. 잠시 뒤 다시 눌러 주세요.';btn.disabled=false}
+});
+formSend('wait','wait','wmsg',()=>({spot:W,spotName:P[W][0]}));
+formSend('tip','tip','tmsg',()=>({}));
+
+// 결과 카드를 1080×1920 이미지로 그려요
+const loadImg=u=>new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=no;im.src=u});
+const wrapText=(x,str,max)=>{const out=[];let line='';for(const w of str.split(' ')){const t=line?line+' '+w:w;if(x.measureText(t).width>max&&line){out.push(line);line=w}else line=t}out.push(line);return out};
+const cardImage=async()=>{
+ await document.fonts.ready;
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),F='"Pretendard Variable",Pretendard,system-ui,sans-serif',p=P[W];
+ x.fillStyle='#16131a';x.fillRect(0,0,1080,1920);
+ try{const im=await loadImg(src(W,1920));const sc=Math.max(1080/im.width,1920/im.height),dw=im.width*sc,dh=im.height*sc,pos=p[6].split(' ').map(v=>parseFloat(v)/100);x.drawImage(im,(1080-dw)*pos[0],(1920-dh)*pos[1],dw,dh)}catch(e){}
+ const g=x.createLinearGradient(0,0,0,1920);[[0,.78],[.26,.2],[.42,0],[.58,.35],[1,.92]].forEach(([o,a])=>g.addColorStop(o,'rgba(10,8,12,'+a+')'));x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.textBaseline='top';x.fillStyle='#fff';
+ x.globalAlpha=.85;x.font='600 36px '+F;x.fillText('서울 황금 라인 월드컵',64,72);x.globalAlpha=1;
+ x.fillStyle='#ff6b4a';x.font='700 40px '+F;x.fillText('내가 살고 싶은 라인 1위',64,150);
+ x.fillStyle='#fff';x.font='800 96px '+F;let y=210;wrapText(x,p[0],952).forEach(l=>{x.fillText(l,64,y);y+=112});
+ x.globalAlpha=.9;x.font='500 42px '+F;x.fillText(p[1],64,y+10);x.globalAlpha=1;
+ x.font='500 46px '+F;const lines=wrapText(x,p[2],952);let by=1920-110-56-60-lines.length*68;
+ lines.forEach(l=>{x.fillText(l,64,by);by+=68});
+ const runner=$('crun').textContent;x.globalAlpha=.8;x.font='500 36px '+F;x.fillText(runner,64,by+24);
+ x.globalAlpha=.6;x.font='500 32px '+F;x.fillText('1seoul.vercel.app/spots',64,1920-110);x.globalAlpha=1;
+ return new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+};
+const fileName=()=>'서울황금라인_'+P[W][0].replace(/\s/g,'')+'.jpg';
+const saveBlob=b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const busy=on=>['simg','ssave'].forEach(id=>$(id).disabled=on);
+$('simg').addEventListener('click',async()=>{
+ busy(true);$('shint').textContent='이미지 만드는 중…';
+ try{const b=await cardImage(),f=new File([b],fileName(),{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f],text:'내가 살고 싶은 서울 골목은 '+P[W][0]+'! 너는? '+location.href.split('#')[0]});$('shint').textContent='공유했어요!'}
+   catch(e){if(e.name==='AbortError')$('shint').textContent='인스타 스토리·카톡으로 바로 보낼 수 있어요';else{saveBlob(b);$('shint').textContent='공유가 안 돼서 이미지로 저장했어요'}}
+  }else{saveBlob(b);$('shint').textContent='이 기기는 바로 공유가 안 돼서 이미지로 저장했어요'}
+ }catch(e){$('shint').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요'}
+ busy(false);
+});
+$('ssave').addEventListener('click',async()=>{
+ busy(true);$('shint').textContent='이미지 만드는 중…';
+ try{saveBlob(await cardImage());$('shint').textContent='저장했어요. 사진첩이나 다운로드 폴더를 확인해 보세요'}catch(e){$('shint').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요'}
+ busy(false);
+});
+}
+</script>
+</body>
+</html>
