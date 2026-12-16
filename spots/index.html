@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서울 황금 라인 월드컵</title>
-<meta name="description" content="서울의 예쁜 거리 16곳이 맞붙어요. 내가 진짜 살고 싶은 라인은 어디?">
+<meta name="description" content="집 문을 열면 펼쳐지는 서울 주택가 골목들이 맞붙어요. 내가 진짜 살고 싶은 집 앞은 어디?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1seoul.vercel.app/spots/">
 <meta property="og:site_name" content="나랑 맞는 서울 동네는?">
 <meta property="og:title" content="서울 황금 라인 월드컵">
-<meta property="og:description" content="서울의 예쁜 거리 16곳이 맞붙어요. 내가 진짜 살고 싶은 라인은 어디?">
+<meta property="og:description" content="집 문을 열면 펼쳐지는 서울 주택가 골목들이 맞붙어요. 내가 진짜 살고 싶은 집 앞은 어디?">
 <meta property="og:image" content="https://1seoul.vercel.app/spots/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -176,13 +176,13 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kick">서울 황금 라인 월드컵</p>
-      <h1>살고 싶은<br>서울 골목은?</h1>
-      <p class="sub">서울에서 손꼽히게 예쁜 거리 16곳이 맞붙어요. 둘 중 더 살고 싶은 곳을 골라 주세요.</p>
+      <h1>우리 집 앞<br>황금 라인은?</h1>
+      <p class="sub">상권 말고, 사람이 사는 서울 주택가 골목들이 맞붙어요. 둘 중 집을 구하고 싶은 쪽을 골라 주세요.</p>
       <div class="btns">
         <button class="btn" id="start">월드컵 시작하기</button>
         <button class="btn ghost" id="toSubmit">우리 동네 올리기</button>
       </div>
-      <p class="meta">15번 고르면 끝 · 약 1분 · <a href="#" id="toRank">지금 순위 보기</a> · <a href="../">나랑 맞는 서울 동네 테스트</a></p>
+      <p class="meta"><span id="nPicks">둘 중 하나씩 고르면 끝</span> · 약 1분 · <a href="#" id="toRank">지금 순위 보기</a> · <a href="../">나랑 맞는 서울 동네 테스트</a></p>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       </div>
       <div class="bar"><i id="prog"></i></div>
     </div>
-    <p class="ask">둘 중 어디에 살고 싶어요?</p>
+    <p class="ask">둘 중 어디에 집을 구하고 싶어요?</p>
     <div class="duel" id="duel"></div>
   </div>
 </section>
@@ -207,7 +207,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
       <img id="cimg" alt="">
       <div class="top">
         <p class="brand">서울 황금 라인 월드컵</p>
-        <p class="lab">내가 살고 싶은 라인 1위</p>
+        <p class="lab">내가 집 구하고 싶은 라인 1위</p>
         <h2 id="cname"></h2>
         <p class="dong" id="cdong"></p>
       </div>
@@ -291,26 +291,27 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 <section id="submit">
   <div class="wrap">
     <button class="back" id="sback">← 돌아가기</button>
-    <h2 class="stitle">우리 동네 황금 라인 올리기</h2>
-    <p class="lead">살아 봤거나 걸어 보고 반한 거리를 직접 찍어서 올려 주세요. 확인을 거쳐 월드컵 후보로 올라가요.</p>
+    <h2 class="stitle">우리 집 앞 황금 라인 자랑하기</h2>
+    <p class="lead">지금 살거나 살아 봤던 집 앞 골목을 직접 찍어서 올려 주세요. 확인을 거쳐 월드컵 후보로 올라가요.</p>
     <p class="ex"><b>이렇게 쓰면 좋아요</b>연희동 언덕 꼭대기 라인 · 언덕 맨 위에 집들이 한 줄로 늘어서서, 창밖으로 동네가 통째로 내려다보여요.</p>
+    <p class="ex"><b>받는 곳</b>사람이 사는 주택가 골목이에요. 창밖 풍경, 집 앞 산책길, 걸어서 가는 공원·시장처럼 <em>살아서 좋은 이유</em>를 알려 주세요. 술집·카페 거리 같은 상권, 아파트 시세·학군 이야기는 받지 않아요.</p>
     <p class="mode" id="mode3" hidden>테스트 모드예요. 올린 내용이 실제로 저장되지 않아요.</p>
     <form id="spot">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label>라인 이름 <small>거리나 골목 이름이 들어가면 좋아요. 정확한 번지는 빼 주세요.</small>
-        <input type="text" name="name" maxlength="30" required placeholder="예: 망원동 포은로 끝 골목">
+      <label>라인 이름 <small>집 앞 골목 이름이나 특징. 정확한 번지는 빼 주세요.</small>
+        <input type="text" name="name" maxlength="30" required placeholder="예: 부암동 백사실 계곡 아래 골목">
       </label>
-      <label>동네 <input type="text" name="dong" maxlength="30" required placeholder="예: 마포구 망원동"></label>
-      <label>한 줄 매력 <small>이 거리에서만 볼 수 있는 장면 (80자까지)</small>
-        <textarea name="one" maxlength="80" required placeholder="예: 해 질 녘에 골목 끝에서 남산타워가 보여요"></textarea>
+      <label>동네 <input type="text" name="dong" maxlength="30" required placeholder="예: 종로구 부암동"></label>
+      <label>여기 살면 좋은 점 <small>창밖 풍경, 집 앞 산책길, 걸어서 가는 곳 (80자까지)</small>
+        <textarea name="one" maxlength="80" required placeholder="예: 창문을 열면 인왕산이 보이고, 5분 걸으면 계곡 산책길이에요"></textarea>
       </label>
       <div>
-        <p class="uplab">사진 <small>직접 찍은 사진 1~3장 · 첫 번째 사진이 대표 사진이 돼요</small></p>
+        <p class="uplab">사진 <small>집 앞이나 창밖을 직접 찍은 사진 1~3장 · 첫 번째 사진이 대표 사진이 돼요</small></p>
         <div class="thumbs" id="thumbs"></div>
         <label class="btn ghost addph" id="addph">사진 고르기<input type="file" id="files" accept="image/*" multiple hidden></label>
       </div>
       <label>올린 사람 <small>선택 · 닉네임이나 인스타 아이디. 후보 카드에 함께 나와요.</small>
-        <input type="text" name="by" maxlength="30" placeholder="예: @mangwon_walker">
+        <input type="text" name="by" maxlength="30" placeholder="예: @buam_walker">
       </label>
       <label class="agree"><input type="checkbox" name="agree" required>
         <span>직접 찍은 사진이에요. 사람 얼굴, 차 번호판, 집 안, 정확한 주소는 나오지 않아요. 월드컵에 공개되는 데 동의해요.</span>
@@ -374,26 +375,23 @@ const API='https://script.google.com/macros/s/AKfycbwhHpAR5BWb0kDjweONq8dD0Ox-Hp
 const MOCK=new URLSearchParams(location.search).has('mock');
 
 const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
-// 기본 후보 16곳: [ID, 라인 이름, 동네, 한 줄 소개, 사진, 작가, 라이선스, 사진 위치]
+// 기본 후보: 사람이 사는 주택가만. [ID, 라인 이름, 동네, 한 줄 소개, 사진, 작가, 라이선스, 사진 위치]
 // 사진: own:파일 = 직접 찍은 사진(/photos), 그 밖은 위키미디어 경로.
-// ★ = 그 거리를 찍은 사진이 아니라서 직접 찍은 사진으로 바꾸면 좋은 곳
+// ★ = 그 주택가를 찍은 사진이 아니라서 직접 찍은 사진으로 바꾸면 좋은 곳 (화면에는 ★가 안 나와요)
 const CUR=[
  ['yhhill','연희동 언덕 꼭대기 라인','서대문구 연희동','언덕 맨 위에 집들이 한 줄로 늘어선 라인. 서울이라고 믿기 힘든 전망이 창밖에 펼쳐져요.','own:yeonhui-view.jpg','','','40% 60%'],
- ['hjfall','홍제천 인공폭포 산책길','서대문구 연희동','홍제천을 따라 걷다 보면 바위 절벽에서 폭포가 쏟아져요. 물소리를 끼고 사는 동네예요.','own:yeonhui-waterfall.jpg','','','50% 40%'],
- ['nuha','서촌 누하동 한옥 골목','종로구 누하동','한옥 사이로 작은 가게가 이어지고, 골목 끝에 인왕산이 걸려요.','2/25/Seochon_Village%2C_Nuha-dong.jpg','안영관 (An Yeonggwan)','KOGL Type 1','50% 50%'],
- ['gahoe','북촌 가회동 한옥 언덕길','종로구 가회동','기와지붕이 계단처럼 겹친 언덕길. 골목 위에서 도심 빌딩이 내려다보여요.','f/f9/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
- ['ikseon','익선동 한옥 골목','종로구 익선동','1920년대에 지은 작은 한옥들이 빼곡한 골목에 가게들이 들어섰어요.','1/1a/Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_10.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
- ['wonseo','원서동 창덕궁길','종로구 원서동','창덕궁 돌담을 따라 이어지는 한적한 골목. 궁궐 담장이 앞마당이 돼요.','4/43/Korea-Seoul-Changdeokgung-Wall_in_detail-01.jpg','momo','CC BY 2.0','50% 50%'],
- ['naksan','이화동 낙산 성곽길','종로구 이화동','한양도성 성곽을 따라 걷는 언덕길. 해 질 녘이면 성곽 너머로 서울 불빛이 켜져요.','b/b2/Naksan_Park_2.jpg','Choism97','CC BY-SA 4.0','50% 55%'],
- ['heungsin','해방촌 신흥시장 골목','용산구 용산동2가','남산 아래 언덕의 오래된 시장. 시장 지붕 아래 작은 가게와 술집이 들어섰어요.','0/0e/Haebangchon_%2855192248983%29.jpg','이정우 / 문화체육관광부','CC BY-SA 4.0','50% 40%'],
- ['gilsang','성북동 길상사 가는 길','성북구 성북동','언덕 위 길상사까지 이어지는 고요한 주택가. 도심 가까이에서 산사의 조용함을 누려요.','a/a8/%EA%B8%B8%EC%83%81%EC%82%AC%28%E5%90%89%E7%A5%A5%E5%AF%BA%2C_Gilsangsa_Temple%29_091122_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ ['yhalley','연희동 단독주택 골목','서대문구 연희동','낮은 단독주택 사이로 동네 빵집과 작은 가게가 숨어 있어요. 큰길에서 한 블록만 들어와도 조용해요.','own:yeonhui-alley.jpg','','','50% 62%'],
+ ['hjfall','홍제천 물길 옆 주택가','서대문구 연희동','집에서 몇 걸음이면 홍제천 산책길. 걷다 보면 바위 절벽에서 폭포가 쏟아져요.','own:yeonhui-waterfall.jpg','','','50% 40%'],
+ ['nuha','서촌 누하동 한옥 주택가','종로구 누하동','한옥 주택 사이 좁은 골목. 대문을 나서면 바로 인왕산 자락이에요.','2/25/Seochon_Village%2C_Nuha-dong.jpg','안영관 (An Yeonggwan)','KOGL Type 1','50% 50%'],
+ ['gahoe','북촌 가회동 한옥 언덕','종로구 가회동','★ 기와지붕이 계단처럼 겹친 언덕 주택가. 골목 위에서 도심이 내려다보여요.','f/f9/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
+ ['wonseo','원서동 창덕궁 담장 아래','종로구 원서동','궁궐 돌담을 따라 낮은 집들이 이어지는 조용한 동네. 담장 너머로 궁궐 숲이 보여요.','4/43/Korea-Seoul-Changdeokgung-Wall_in_detail-01.jpg','momo','CC BY 2.0','50% 50%'],
+ ['naksan','낙산 성곽 아래 언덕 주택가','종로구 이화동','성곽 바로 아래 언덕에 낮은 집들이 모여 있어요. 집 앞 성곽길이 저녁 산책로가 돼요.','b/b2/Naksan_Park_2.jpg','Choism97','CC BY-SA 4.0','50% 55%'],
+ ['huam','후암동 남산 아래 언덕','용산구 후암동','남산 아래 언덕에 오래된 주택과 옥상이 층층이 겹친 동네. 옥상에 올라가면 남산이 코앞이에요.','0/0f/Huam-Dong%2C_Seoul%2C_South_Korea.jpg','Doug Sun Beams','CC BY 2.0','50% 50%'],
+ ['seongbuk','성북동 언덕 주택가','성북구 성북동','★ 큰 나무와 오래된 담장이 이어지는 언덕 주택가. 길상사까지 걸어서 산책할 수 있어요.','a/a8/%EA%B8%B8%EC%83%81%EC%82%AC%28%E5%90%89%E7%A5%A5%E5%AF%BA%2C_Gilsangsa_Temple%29_091122_1.jpg','S h y numis','CC BY-SA 4.0','50% 50%'],
  ['pyeong','평창동 북한산 자락','종로구 평창동','북한산을 마주 보는 언덕 주택가. 동네 곳곳에 작은 미술관이 숨어 있어요.','2/29/KOCIS_Korea_Pyeongchang_dong_Snow_01_%2811580332465%29.jpg','Korea.net / KOCIS','CC BY-SA 2.0','50% 50%'],
- ['mangwon','망원 한강공원 가는 길','마포구 망원동','★ 망원시장에서 장 보고, 골목을 따라 걸어서 한강공원까지 가는 생활이에요.','0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','50% 50%'],
- ['mullae','문래초등학교 앞 거리','영등포구 문래동','★ 문래초 앞 정겨운 거리 옆으로 철공소 골목이 이어져요. 해가 지면 작업실과 가게에 불이 켜져요.','a/a4/Mullae_202303_%2852930483532%29.jpg','lazy fri13th','CC BY 2.0','50% 60%'],
- ['seongsu','성수동 붉은 벽돌 주택가','성동구 성수동','붉은 벽돌 건물을 지켜 온 동네. 벽돌집 1층마다 작은 가게가 들어섰어요.','2/26/Brick_storefront_in_Seongsu-dong.jpg','CartoonChess','CC BY-SA 4.0','75% 50%'],
- ['forest','서울숲 옆 주택가','성동구 성수동1가','옛 정수장 구조물이 정원이 된 서울숲을 앞마당처럼 쓰는 동네예요.','8/84/Seoul_Forest_in_May_2022_%281%29.jpg','CHO woohyuck','CC BY-SA 4.0','50% 60%'],
- ['leeum','한남동 리움 언덕','용산구 한남동','리움미술관이 있는 한남동 언덕. 갤러리와 편집숍이 언덕길을 따라 이어져요.','2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg','Korea.net / KOCIS','CC BY-SA 2.0','50% 50%'],
- ['gongneung','공릉동 경춘선숲길','노원구 공릉동','★ 옛 경춘선 철길을 살린 숲길. 철길을 따라 옛 화랑대역까지 걸을 수 있어요.','e/e0/20180106_Korail_Hwarangdae_Stn.-2.jpg','Sim1992','CC BY-SA 4.0','50% 50%']
+ ['forest','서울숲 옆 주택가','성동구 성수동1가','공원 숲을 앞마당처럼 쓰는 주택가. 아침마다 서울숲을 한 바퀴 돌 수 있어요.','8/84/Seoul_Forest_in_May_2022_%281%29.jpg','CHO woohyuck','CC BY-SA 4.0','50% 60%'],
+ ['mangwon','망원동 한강 가까운 주택가','마포구 망원동','★ 낮은 주택 사이 골목을 따라 걸으면 한강공원이 나와요. 시장도 가까워요.','0/06/Mangwon_Hangang_Park.png','Brit in Seoul','CC BY-SA 4.0','50% 50%'],
+ ['gongneung','공릉동 경춘선숲길 옆 주택가','노원구 공릉동','★ 옛 기찻길을 살린 숲길이 집 앞을 지나요. 철길을 따라 옛 화랑대역까지 걸을 수 있어요.','e/e0/20180106_Korail_Hwarangdae_Stn.-2.jpg','Sim1992','CC BY-SA 4.0','50% 50%']
 ];
 const LIC={'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','KOGL Type 1':'https://www.kogl.or.kr/info/licenseType1.do','CC0':'https://creativecommons.org/publicdomain/zero/1.0/'};
 
@@ -425,10 +423,10 @@ const send=async(kind,data)=>{
 const getJSON=async(q,ms=6000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(API+q,{signal:c.signal}).then(r=>r.json())}finally{clearTimeout(t)}};
 if(!API||MOCK){$('mode1').hidden=false;$('mode3').hidden=false}
 
-// 승인된 제출 동네 불러오기 (실패하면 기본 16곳만으로 진행)
+// 승인된 제출 동네 불러오기 (실패하면 기본 후보만으로 진행)
 const loadCommunity=async()=>{
  let list=[];
- if(MOCK)list=[{id:'demo1',name:'(시험용) 망원동 포은로 끝 골목',dong:'마포구 망원동',one:'시험용 제출 후보예요.',photos:[],by:'@test'}];
+ if(MOCK)list=[{id:'demo1',name:'(시험용) 부암동 계곡 아래 골목',dong:'종로구 부암동',one:'시험용 제출 후보예요.',photos:[],by:'@test'}];
  else if(API){
   try{const j=await getJSON('?list=spots',5000);if(j&&j.ok&&Array.isArray(j.spots))list=j.spots}catch(e){}
  }
@@ -436,7 +434,7 @@ const loadCommunity=async()=>{
  list.forEach(x=>{const id='u_'+String(x.id).replace(/[^\w-]/g,'');if(!x.name)return;
   S[id]={id,n:String(x.name),d:String(x.dong||''),one:String(x.one||''),ph:x.photos&&x.photos[0]?'drive:'+x.photos[0]:CUR[0][4],au:'',li:'',pos:'50% 50%',by:String(x.by||''),cm:true};comIds.push(id)});
 };
-const ready=loadCommunity();
+const ready=loadCommunity().then(()=>{$('nPicks').textContent=(bracketSize()-1)+'번 고르면 끝'});
 
 // 시작 화면 사진 모자이크 (기본 후보 사진)
 $('mosaic').innerHTML=curIds.map(k=>'<img alt="" loading="lazy" src="'+src(k,500)+'" style="object-position:'+S[k].pos+'">').join('');
@@ -447,13 +445,16 @@ $('credits').innerHTML=curIds.map(k=>{const x=S[k];return '<li>'+esc(x.n)+' · '
 // 대진: 섞은 순서 + 고른 기록(0/1)만으로 현재 상태를 다시 계산해요. 그래서 되돌리기가 쉬워요.
 let order=[],picks=[];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// 제출된 동네는 한 판에 최대 8곳까지 넣고, 나머지는 기본 후보로 채워요
+// 후보가 16곳 이상이면 16강, 적으면 8강으로 해요.
+// 제출된 동네는 한 판의 절반까지 넣고, 나머지는 기본 후보로 채워요.
 // force: 초대 링크로 들어온 골목은 대진에 꼭 넣어요
+const bracketSize=()=>curIds.length+comIds.length>=16?16:8;
 const pickBracket=force=>{
- const cm=shuffle(comIds.filter(k=>k!==force)).slice(0,force&&S[force].cm?7:8);
+ const N=bracketSize();
+ const cm=shuffle(comIds.filter(k=>k!==force)).slice(0,N/2-(force&&S[force].cm?1:0));
  const cu=shuffle(curIds.filter(k=>k!==force));
  const list=(force?[force]:[]).concat(cm);
- return shuffle(list.concat(cu.slice(0,16-list.length)));
+ return shuffle(list.concat(cu.slice(0,N-list.length)));
 };
 const state=()=>{
  let cur=order.slice(),next=[],m=0,p=0;const lost={},ms=[];
@@ -508,7 +509,7 @@ const draw=()=>{
  if(s.winner){finish(s);return}
  const a=s.cur[2*s.m],b=s.cur[2*s.m+1];
  $('round').innerHTML=RN[s.size]+(s.size>2?'<small>'+(s.m+1)+' / '+s.size/2+'</small>':'');
- $('prog').style.width=(picks.length/15*100)+'%';
+ $('prog').style.width=(picks.length/(order.length-1)*100)+'%';
  $('duel').innerHTML=card(a)+'<span class="vs">VS</span>'+card(b);
  $('undo').style.visibility=picks.length?'visible':'hidden';
  const n=s.cur[2*s.m+2],n2=s.cur[2*s.m+3];if(n)preload(n);if(n2)preload(n2);
@@ -641,7 +642,7 @@ const cardImage=async()=>{
  const g=x.createLinearGradient(0,0,0,1920);[[0,.78],[.26,.2],[.42,0],[.58,.35],[1,.92]].forEach(([o,a])=>g.addColorStop(o,'rgba(10,8,12,'+a+')'));x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.textBaseline='top';x.fillStyle='#fff';
  x.globalAlpha=.85;x.font='600 36px '+F;x.fillText('서울 황금 라인 월드컵',64,72);x.globalAlpha=1;
- x.fillStyle='#ff6b4a';x.font='700 40px '+F;x.fillText('내가 살고 싶은 라인 1위',64,150);
+ x.fillStyle='#ff6b4a';x.font='700 40px '+F;x.fillText('내가 집 구하고 싶은 라인 1위',64,150);
  x.fillStyle='#fff';x.font='800 96px '+F;let y=210;wrapText(x,p.n,952).forEach(l=>{x.fillText(l,64,y);y+=112});
  x.globalAlpha=.9;x.font='500 42px '+F;x.fillText(p.d,64,y+10);x.globalAlpha=1;
  x.font='500 46px '+F;const lines=wrapText(x,p.one,952);let by=1920-110-56-60-lines.length*68-(p.cm?56:0);
@@ -658,7 +659,7 @@ $('simg').addEventListener('click',async()=>{
  busy(true);$('shint').textContent='이미지 만드는 중…';
  try{const b=await cardImage(),f=new File([b],fileName(),{type:'image/jpeg'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){
-   try{await navigator.share({files:[f],text:'내가 살고 싶은 서울 골목은 '+S[W].n+'! 너는? '+location.href.split(/[?#]/)[0]});$('shint').textContent='공유했어요!'}
+   try{await navigator.share({files:[f],text:'내가 집 구하고 싶은 서울 골목은 '+S[W].n+'! 너는? '+location.href.split(/[?#]/)[0]});$('shint').textContent='공유했어요!'}
    catch(e){if(e.name==='AbortError')$('shint').textContent='인스타 스토리·카톡으로 바로 보낼 수 있어요';else{saveBlob(b);$('shint').textContent='공유가 안 돼서 이미지로 저장했어요'}}
   }else{saveBlob(b);$('shint').textContent='이 기기는 바로 공유가 안 돼서 이미지로 저장했어요'}
  }catch(e){$('shint').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요'}
